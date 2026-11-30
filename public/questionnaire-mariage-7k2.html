@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Votre site de mariage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#faf6f0;--blanc:#fffdf9;--encre:#2e2a26;--doux:#7a6f64;--or:#b08d57;--ligne:#e6ddd0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--creme);color:var(--encre);font-family:'Jost',sans-serif;font-weight:300;line-height:1.55;font-size:17px}
+.entete{text-align:center;padding:44px 20px 18px}
+.entete .petit{letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;color:var(--or)}
+.entete h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:10px 0}
+.entete p{color:var(--doux);max-width:500px;margin:0 auto}
+.barre{max-width:760px;margin:22px auto 0;padding:0 16px;display:flex;gap:6px}
+.barre span{flex:1;height:5px;border-radius:9px;background:var(--ligne);transition:background .3s}
+.barre span.fait{background:var(--or)}
+.etiq{max-width:760px;margin:8px auto 0;padding:0 16px;font-size:.8rem;color:var(--doux);text-align:right}
+form{max-width:760px;margin:14px auto 70px;padding:0 16px}
+.etape{display:none;background:var(--blanc);border:1px solid var(--ligne);border-radius:18px;padding:30px 24px}
+.etape.active{display:block;animation:entree .35s ease}
+@keyframes entree{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.etape h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.9rem;line-height:1.15}
+.etape .aide{color:var(--doux);margin:4px 0 22px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.grille{grid-template-columns:1fr}.etape{padding:24px 16px}}
+label.champ{display:block;font-size:.88rem;font-weight:500;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:14px;border:1px solid var(--ligne);border-radius:12px;background:var(--creme);font:inherit;color:var(--encre)}
+input:focus,textarea:focus{outline:none;border-color:var(--or)}
+textarea{min-height:90px;resize:vertical}
+.nav{display:flex;gap:12px;margin-top:26px}
+.btn{flex:1;padding:16px;border-radius:999px;border:1px solid var(--encre);background:var(--encre);color:#fff;font:inherit;font-weight:500;font-size:1rem;cursor:pointer;transition:all .2s}
+.btn:hover{background:var(--or);border-color:var(--or)}
+.btn.retour{background:transparent;color:var(--encre);flex:0 0 auto;padding:16px 22px}
+.btn.retour:hover{background:var(--creme);color:var(--encre);border-color:var(--encre)}
+.erreur{color:#b3261e;font-size:.9rem;margin-top:12px;display:none}
+
+/* Thèmes */
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:700px){.themes{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.themes{grid-template-columns:1fr}}
+.theme{position:relative;border:2px solid var(--ligne);border-radius:14px;overflow:hidden;background:#fff;transition:border-color .2s}
+.theme input{position:absolute;opacity:0;pointer-events:none}
+.theme.choisi{border-color:var(--encre);box-shadow:0 0 0 3px rgba(176,141,87,.25)}
+.theme .mini{height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer}
+.theme .pied-t{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;border-top:1px solid var(--ligne)}
+.theme .nom{font-weight:500;font-size:.95rem}
+.voir{font:inherit;font-size:.8rem;border:1px solid var(--ligne);background:var(--creme);border-radius:999px;padding:6px 12px;cursor:pointer}
+.voir:hover{border-color:var(--or)}
+.coche{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--encre);color:#fff;display:none;align-items:center;justify-content:center;font-size:.85rem}
+.theme.choisi .coche{display:flex}
+
+/* Aperçu plein écran */
+.apercu{position:fixed;inset:0;background:rgba(20,18,16,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.apercu.ouvert{display:flex}
+.cadre{width:100%;max-width:440px;max-height:92vh;overflow:auto;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative}
+.fermer{position:sticky;top:10px;float:right;margin:10px 10px -46px 0;z-index:3;width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-size:1.2rem;cursor:pointer}
+.choisir-ce{display:block;width:calc(100% - 40px);margin:0 20px 24px;padding:15px;border-radius:999px;border:none;font:inherit;font-weight:500;cursor:pointer}
+
+/* Choix (musique, oui/non) */
+.cartes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.cartes{grid-template-columns:1fr}}
+.carte{position:relative}
+.carte input{position:absolute;opacity:0;pointer-events:none}
+.carte label{display:flex;gap:12px;align-items:center;padding:16px;border:2px solid var(--ligne);border-radius:14px;cursor:pointer;background:var(--creme);height:100%}
+.carte label .ico{font-size:1.5rem}
+.carte label small{display:block;color:var(--doux);font-size:.8rem}
+.carte input:checked + label{border-color:var(--encre);background:#fff}
+.q{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 0;border-top:1px solid var(--ligne)}
+.q:first-child{border-top:none}
+.q .txt{flex:1}
+.q small{display:block;color:var(--doux);font-size:.82rem}
+.on{display:flex;gap:8px;flex-shrink:0}
+.on input{position:absolute;opacity:0;pointer-events:none}
+.on label{cursor:pointer;padding:10px 20px;border:1px solid var(--ligne);border-radius:999px;background:var(--creme);user-select:none;font-size:.95rem}
+.on input:checked + label{background:var(--encre);border-color:var(--encre);color:#fff}
+.on input:focus-visible + label,.carte input:focus-visible + label{outline:2px solid var(--or);outline-offset:2px}
+
+/* Photos */
+.depot{display:block;border:2px dashed #d9c7a8;border-radius:16px;padding:28px 16px;text-align:center;background:var(--creme);cursor:pointer}
+.depot:hover{border-color:var(--or)}
+.depot .gros{font-size:2rem}
+.depot input{display:none}
+.vignettes{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.vignettes div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#eee}
+.vignettes img{width:100%;height:100%;object-fit:cover}
+.vignettes button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;font-size:.8rem}
+.nomfichier{margin-top:10px;font-size:.9rem;color:var(--doux)}
+.merci{display:none;text-align:center;background:var(--blanc);border:1px solid var(--ligne);border-radius:18px;padding:50px 24px;max-width:760px;margin:20px auto}
+.merci h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="petit">Votre site de mariage</div>
+  <h1>Créons ensemble<br><em>votre site de mariage</em></h1>
+  <p>5 petites étapes, environ 3 minutes. Vous recevez ensuite un premier aperçu de votre site.</p>
+</header>
+
+<div class="merci" id="merci">
+  <div style="font-size:2.4rem">💍</div>
+  <h2>Merci, c'est bien reçu !</h2>
+  <p style="color:var(--doux);margin-top:8px">Nous préparons l'aperçu de votre site et revenons vers vous très vite.</p>
+</div>
+
+<div class="barre" id="barre"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="etiq" id="etiq">Étape 1 sur 5</div>
+
+<form id="formulaire" action="https://formsubmit.co/arthurpro@avenir-professionnel.fr" method="POST" enctype="multipart/form-data" novalidate>
+  <input type="hidden" name="_subject" value="💍 Nouveau questionnaire site de mariage">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" id="suivant" value="https://vae-social.fr/questionnaire-mariage-7k2.html?merci=1">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+  <!-- ÉTAPE 1 -->
+  <section class="etape active" data-etape="1">
+    <h2>Vous deux 🤍</h2>
+    <p class="aide">Pour écrire vos prénoms et la date sur la page d'accueil.</p>
+    <div class="grille">
+      <div><label class="champ" for="p1">Votre prénom</label><input id="p1" type="text" name="Prénom 1" required></div>
+      <div><label class="champ" for="p2">Le prénom de votre moitié</label><input id="p2" type="text" name="Prénom 2" required></div>
+      <div><label class="champ" for="dt">Date du mariage</label><input id="dt" type="text" name="Date" placeholder="ex. du 6 au 10 mai 2027" required></div>
+      <div><label class="champ" for="lieu">Ville ou lieu de la fête</label><input id="lieu" type="text" name="Lieu" placeholder="ex. Aix-en-Provence" required></div>
+      <div><label class="champ" for="mail">Votre e-mail</label><input id="mail" type="email" name="email" required></div>
+      <div><label class="champ" for="tel">Votre téléphone</label><input id="tel" type="tel" name="Téléphone" required></div>
+    </div>
+    <div class="erreur">Merci de remplir toutes les cases.</div>
+    <div class="nav"><button type="button" class="btn suivant">Continuer →</button></div>
+  </section>
+
+  <!-- ÉTAPE 2 : thème -->
+  <section class="etape" data-etape="2">
+    <h2>Choisissez votre style 🎨</h2>
+    <p class="aide">Touchez « Voir » pour découvrir le style en grand, comme sur un téléphone.</p>
+    <div class="themes" id="themes"></div>
+    <div class="erreur">Choisissez un style pour continuer.</div>
+    <div class="nav"><button type="button" class="btn retour">←</button><button type="button" class="btn suivant">Continuer →</button></div>
+  </section>
+
+  <!-- ÉTAPE 3 : musique -->
+  <section class="etape" data-etape="3">
+    <h2>Votre musique 🎵</h2>
+    <p class="aide">Elle se lance quand vos invités ouvrent votre invitation.</p>
+    <div class="cartes">
+      <div class="carte"><input type="radio" id="m1" name="Musique" value="Piano doux" required><label for="m1"><span class="ico">🎹</span><span>Piano doux<small>calme et élégant</small></span></label></div>
+      <div class="carte"><input type="radio" id="m2" name="Musique" value="Violons, classique"><label for="m2"><span class="ico">🎻</span><span>Violons<small>classique, cérémonie</small></span></label></div>
+      <div class="carte"><input type="radio" id="m3" name="Musique" value="Oriental"><label for="m3"><span class="ico">🪘</span><span>Oriental<small>festif, henné</small></span></label></div>
+      <div class="carte"><input type="radio" id="m4" name="Musique" value="Musique juive / hébraïque"><label for="m4"><span class="ico">✡️</span><span>Musique juive<small>hébraïque, houppa</small></span></label></div>
+      <div class="carte"><input type="radio" id="m5" name="Musique" value="Pop romantique"><label for="m5"><span class="ico">💕</span><span>Pop romantique<small>moderne et douce</small></span></label></div>
+      <div class="carte"><input type="radio" id="m6" name="Musique" value="Pas de musique"><label for="m6"><span class="ico">🔇</span><span>Pas de musique</span></label></div>
+    </div>
+    <div style="margin-top:18px">
+      <label class="champ" for="chanson">Vous avez déjà votre chanson ? (facultatif)</label>
+      <input id="chanson" type="text" name="Chanson choisie" placeholder="Titre et chanteur, ou lien YouTube">
+    </div>
+    <div class="erreur">Choisissez une musique (ou « Pas de musique »).</div>
+    <div class="nav"><button type="button" class="btn retour">←</button><button type="button" class="btn suivant">Continuer →</button></div>
+  </section>
+
+  <!-- ÉTAPE 4 : photos et faire-part -->
+  <section class="etape" data-etape="4">
+    <h2>Vos photos et votre faire-part 📸</h2>
+    <p class="aide">Ajoutez les photos que vous aimez. Elles décoreront votre site.</p>
+    <label class="depot" for="photos">
+      <div class="gros">🖼️</div>
+      <strong>Ajouter des photos</strong>
+      <div style="color:var(--doux);font-size:.88rem">jusqu'à 10 photos</div>
+      <input id="photos" type="file" accept="image/*" multiple>
+    </label>
+    <div class="vignettes" id="vignettes"></div>
+
+    <label class="depot" for="pdf" style="margin-top:16px">
+      <div class="gros">📄</div>
+      <strong>Ajouter votre faire-part ou programme (PDF)</strong>
+      <div style="color:var(--doux);font-size:.88rem">facultatif · on reprend vos couleurs</div>
+      <input id="pdf" type="file" name="Faire-part PDF" accept=".pdf,application/pdf">
+    </label>
+    <div class="nomfichier" id="nompdf"></div>
+    <div class="erreur" id="errpdf">Ce fichier est trop lourd (5 Mo maximum).</div>
+    <div class="nav"><button type="button" class="btn retour">←</button><button type="button" class="btn suivant">Continuer →</button></div>
+  </section>
+
+  <!-- ÉTAPE 5 : oui / non -->
+  <section class="etape" data-etape="5">
+    <h2>Ce que vous voulez sur votre site ✨</h2>
+    <p class="aide">Répondez simplement oui ou non.</p>
+    <div id="questions"></div>
+    <div style="margin-top:18px">
+      <label class="champ" for="details">Vos fêtes, dates et heures (facultatif)</label>
+      <textarea id="details" name="Programme" placeholder="ex. Mairie le 6 mai à 11h · Henné le 7 mai à 19h · Houppa le 9 mai à 18h"></textarea>
+    </div>
+    <div style="margin-top:14px">
+      <label class="champ" for="mot">Autre chose à nous dire ? (facultatif)</label>
+      <textarea id="mot" name="Message" placeholder="Vos envies, un site que vous aimez…"></textarea>
+    </div>
+    <div class="erreur">Merci de répondre à toutes les questions.</div>
+    <div class="nav"><button type="button" class="btn retour">←</button><button type="submit" class="btn" id="envoyer">Envoyer ✓</button></div>
+  </section>
+
+  <input type="hidden" name="Style choisi" id="stylechoisi">
+  <div id="photosfichiers" hidden></div>
+</form>
+
+<div class="apercu" id="apercu" role="dialog" aria-modal="true"><div class="cadre" id="cadre"></div></div>
+
+<script>
+const THEMES = [
+  {id:"champetre", nom:"Champêtre", fond:"#f3f0e8", texte:"#3c4a3a", accent:"#6f8a6a", titre:"'Great Vibes',cursive", corps:"'Cormorant Garamond',serif", deco:"🌿", bouton:"#6f8a6a", btxt:"#fff"},
+  {id:"boheme", nom:"Bohème", fond:"#f6ece3", texte:"#5a3a2c", accent:"#b8653f", titre:"'Playfair Display',serif", corps:"'Jost',sans-serif", deco:"🌾", bouton:"#b8653f", btxt:"#fff"},
+  {id:"chic", nom:"Chic & doré", fond:"#151413", texte:"#f3ead8", accent:"#c9a45c", titre:"'Playfair Display',serif", corps:"'Jost',sans-serif", deco:"✦", bouton:"#c9a45c", btxt:"#151413"},
+  {id:"mediterranee", nom:"Méditerranée", fond:"#f4f8fb", texte:"#1f3d5c", accent:"#2f6fa6", titre:"'Cormorant Garamond',serif", corps:"'Jost',sans-serif", deco:"🍋", bouton:"#2f6fa6", btxt:"#fff"},
+  {id:"romantique", nom:"Romantique", fond:"#fbf1f1", texte:"#5c3540", accent:"#c47f8b", titre:"'Great Vibes',cursive", corps:"'Cormorant Garamond',serif", deco:"🌸", bouton:"#c47f8b", btxt:"#fff"},
+  {id:"oriental", nom:"Oriental", fond:"#0f3d36", texte:"#f5ecd7", accent:"#d4af6a", titre:"'Playfair Display',serif", corps:"'Cormorant Garamond',serif", deco:"✧", bouton:"#d4af6a", btxt:"#0f3d36"}
+];
+
+const QUESTIONS = [
+  ["Avez-vous plusieurs fêtes ?", "Mairie, henné, houppa, soirée, brunch…"],
+  ["Vos invités doivent-ils confirmer leur venue sur le site ?", "Ils cliquent « Je viens » ou « Je ne viens pas »"],
+  ["Doivent-ils dire à quelles fêtes ils viennent, et à combien ?", ""],
+  ["Faut-il leur demander leurs allergies ou ce qu'ils ne mangent pas ?", ""],
+  ["Voulez-vous recevoir la liste de qui vient ?", "Dans un tableau simple"],
+  ["Avez-vous des hôtels à conseiller à vos invités ?", ""],
+  ["Vos invités devront-ils prendre l'avion ou une navette ?", ""],
+  ["Voulez-vous une carte pour trouver le lieu ?", ""],
+  ["Voulez-vous afficher les horaires de la journée ?", ""],
+  ["Y a-t-il une tenue demandée ?", "ex. tout en blanc, tenue chic"],
+  ["Le mariage est-il sans enfants ?", ""],
+  ["Avez-vous une cagnotte ou une liste de cadeaux ?", ""],
+  ["Voulez-vous un compte à rebours jusqu'au jour J ?", ""],
+  ["Le site doit-il exister aussi dans une autre langue ?", "Anglais, hébreu, arabe…"],
+  ["Voulez-vous une adresse à vos prénoms ?", "ex. lea-et-nathan.com"]
+];
+
+const echap = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const prenoms = () => {
+  const a = document.getElementById('p1').value.trim() || 'Léa';
+  const b = document.getElementById('p2').value.trim() || 'Nathan';
+  return [echap(a), echap(b)];
+};
+const dateTxt = () => echap(document.getElementById('dt').value.trim() || '12 juin 2027');
+const lieuTxt = () => echap(document.getElementById('lieu').value.trim() || 'Provence');
+
+/* Miniatures des thèmes */
+const zoneThemes = document.getElementById('themes');
+function dessinerMiniatures(){
+  const [a,b] = prenoms();
+  zoneThemes.innerHTML = THEMES.map(t => `
+    <div class="theme" data-id="${t.id}">
+      <input type="radio" name="theme" value="${t.id}" id="t-${t.id}">
+      <span class="coche">✓</span>
+      <div class="mini" style="background:${t.fond};color:${t.texte};font-family:${t.corps}">
+        <div style="color:${t.accent};font-size:.9rem">${t.deco}</div>
+        <div style="font-family:${t.titre};font-size:1.45rem;line-height:1.1;margin:4px 0">${a} &amp; ${b}</div>
+        <div style="font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8">${dateTxt()}</div>
+        <div style="margin-top:8px;background:${t.bouton};color:${t.btxt};font-size:.62rem;padding:4px 10px;border-radius:99px;font-family:'Jost',sans-serif">Je confirme ma venue</div>
+      </div>
+      <div class="pied-t"><span class="nom">${t.nom}</span><button type="button" class="voir" data-id="${t.id}">Voir</button></div>
+    </div>`).join('');
+  const choisi = document.getElementById('stylechoisi').value;
+  if (choisi) selectionner(THEMES.find(t => t.nom === choisi).id);
+}
+function selectionner(id){
+  document.querySelectorAll('.theme').forEach(el => {
+    const ok = el.dataset.id === id;
+    el.classList.toggle('choisi', ok);
+    el.querySelector('input').checked = ok;
+  });
+  document.getElementById('stylechoisi').value = THEMES.find(t => t.id === id).nom;
+}
+zoneThemes.addEventListener('click', e => {
+  const voir = e.target.closest('.voir');
+  if (voir){ ouvrirApercu(voir.dataset.id); return; }
+  const carte = e.target.closest('.theme');
+  if (carte) selectionner(carte.dataset.id);
+});
+
+/* Aperçu en grand */
+const apercu = document.getElementById('apercu'), cadre = document.getElementById('cadre');
+function ouvrirApercu(id){
+  const t = THEMES.find(x => x.id === id);
+  const [a,b] = prenoms();
+  const ligne = `border-top:1px solid ${t.accent}55`;
+  const bloc = (titre, txt) => `<div style="padding:26px 24px;${ligne}"><div style="font-family:${t.titre};font-size:1.6rem;color:${t.accent};margin-bottom:6px">${titre}</div><div style="opacity:.85">${txt}</div></div>`;
+  cadre.style.background = t.fond;
+  cadre.innerHTML = `
+    <button class="fermer" type="button" aria-label="Fermer">✕</button>
+    <div style="color:${t.texte};font-family:${t.corps};text-align:center;font-size:1.05rem">
+      <div style="padding:60px 24px 44px">
+        <div style="color:${t.accent};font-size:1.4rem">${t.deco}</div>
+        <div style="letter-spacing:.3em;text-transform:uppercase;font-size:.7rem;margin-top:14px;font-family:'Jost',sans-serif">Nous nous marions</div>
+        <div style="font-family:${t.titre};font-size:3rem;line-height:1.05;margin:14px 0">${a}<br>&amp;<br>${b}</div>
+        <div style="letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;font-family:'Jost',sans-serif">${dateTxt()} · ${lieuTxt()}</div>
+        <div style="margin-top:22px;font-size:.85rem;opacity:.8;font-family:'Jost',sans-serif">🎵 musique de votre choix à l'ouverture</div>
+      </div>
+      <div style="padding:22px;${ligne};display:flex;justify-content:center;gap:16px;font-family:'Jost',sans-serif">
+        ${[['120','jours'],['08','heures'],['45','min']].map(([n,l]) => `<div><div style="font-family:${t.titre};font-size:2rem;color:${t.accent}">${n}</div><div style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase">${l}</div></div>`).join('')}
+      </div>
+      ${bloc('Le programme', 'Mairie · 11h00<br>Henné · 19h00<br>Cérémonie et soirée · 18h00')}
+      ${bloc('Où dormir', 'Les hôtels que nous vous conseillons, avec leurs contacts.')}
+      ${bloc('Comment venir', 'Plan, parking et navettes depuis la gare.')}
+      <div style="padding:26px 24px 10px;${ligne}">
+        <div style="font-family:${t.titre};font-size:1.6rem;color:${t.accent};margin-bottom:14px">Serez-vous des nôtres ?</div>
+        <div style="background:${t.bouton};color:${t.btxt};padding:14px;border-radius:99px;font-family:'Jost',sans-serif;font-weight:500">Je confirme ma venue</div>
+      </div>
+    </div>
+    <div style="padding-top:18px"><button type="button" class="choisir-ce" style="background:${t.texte};color:${t.fond}">Je choisis ce style</button></div>`;
+  cadre.querySelector('.fermer').onclick = fermerApercu;
+  cadre.querySelector('.choisir-ce').onclick = () => { selectionner(id); fermerApercu(); };
+  apercu.classList.add('ouvert');
+  cadre.scrollTop = 0;
+}
+function fermerApercu(){ apercu.classList.remove('ouvert'); }
+apercu.addEventListener('click', e => { if (e.target === apercu) fermerApercu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerApercu(); });
+
+/* Questions oui / non */
+document.getElementById('questions').innerHTML = QUESTIONS.map(([q, aide], i) => {
+  const n = String(i+1).padStart(2,'0'), nom = `${n} ${q}`;
+  return `<div class="q"><div class="txt">${q}${aide ? `<small>${aide}</small>` : ''}</div>
+    <div class="on"><input type="radio" id="q${i}o" name="${echap(nom)}" value="Oui" required><label for="q${i}o">Oui</label>
+    <input type="radio" id="q${i}n" name="${echap(nom)}" value="Non"><label for="q${i}n">Non</label></div></div>`;
+}).join('');
+
+/* Photos : aperçu + compression avant envoi */
+let photos = [];
+const champPhotos = document.getElementById('photos'), vignettes = document.getElementById('vignettes');
+champPhotos.addEventListener('change', () => {
+  for (const f of champPhotos.files){ if (photos.length < 10 && f.type.startsWith('image/')) photos.push(f); }
+  champPhotos.value = '';
+  afficherVignettes();
+});
+function afficherVignettes(){
+  vignettes.innerHTML = '';
+  photos.forEach((f, i) => {
+    const d = document.createElement('div'), img = document.createElement('img'), x = document.createElement('button');
+    img.src = URL.createObjectURL(f); img.alt = '';
+    x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label','Retirer');
+    x.onclick = () => { photos.splice(i,1); afficherVignettes(); };
+    d.append(img, x); vignettes.append(d);
+  });
+}
+function compresser(fichier){
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1600, r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => resolve(b ? new File([b], fichier.name.replace(/\.\w+$/, '') + '.jpg', {type:'image/jpeg'}) : fichier), 'image/jpeg', 0.8);
+    };
+    img.onerror = () => resolve(fichier);
+    img.src = URL.createObjectURL(fichier);
+  });
+}
+
+/* PDF */
+const champPdf = document.getElementById('pdf');
+champPdf.addEventListener('change', () => {
+  const f = champPdf.files[0], err = document.getElementById('errpdf');
+  err.style.display = 'none';
+  if (f && f.size > 5*1024*1024){ champPdf.value=''; document.getElementById('nompdf').textContent=''; err.style.display='block'; return; }
+  document.getElementById('nompdf').textContent = f ? '✓ ' + f.name : '';
+});
+
+/* Étapes */
+const etapes = [...document.querySelectorAll('.etape')];
+let courante = 0;
+function montrer(i){
+  etapes.forEach((e, k) => e.classList.toggle('active', k === i));
+  document.querySelectorAll('#barre span').forEach((s, k) => s.classList.toggle('fait', k <= i));
+  document.getElementById('etiq').textContent = `Étape ${i+1} sur ${etapes.length}`;
+  if (i === 1) dessinerMiniatures();
+  courante = i;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function valide(i){
+  const e = etapes[i], err = e.querySelector('.erreur:not(#errpdf)');
+  let ok = true;
+  if (i === 1) ok = !!document.getElementById('stylechoisi').value;
+  e.querySelectorAll('input[required]').forEach(c => {
+    if (c.type === 'radio'){ if (!e.querySelector(`input[name="${CSS.escape(c.name)}"]:checked`)) ok = false; }
+    else if (!c.value.trim() || (c.type === 'email' && !c.checkValidity())) ok = false;
+  });
+  if (err) err.style.display = ok ? 'none' : 'block';
+  return ok;
+}
+document.querySelectorAll('.suivant').forEach(b => b.onclick = () => { if (valide(courante)) montrer(courante + 1); });
+document.querySelectorAll('.retour').forEach(b => b.onclick = () => montrer(courante - 1));
+
+document.getElementById('formulaire').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!valide(courante)) return;
+  const bouton = document.getElementById('envoyer');
+  bouton.disabled = true; bouton.textContent = 'Envoi en cours…';
+  const zone = document.getElementById('photosfichiers');
+  zone.innerHTML = '';
+  for (let i = 0; i < photos.length; i++){
+    const f = await compresser(photos[i]);
+    const champ = document.createElement('input');
+    champ.type = 'file'; champ.name = `Photo ${i+1}`;
+    const dt = new DataTransfer(); dt.items.add(f); champ.files = dt.files;
+    zone.append(champ);
+  }
+  e.target.submit();
+});
+
+/* Page de remerciement */
+if (new URLSearchParams(location.search).has('merci')){
+  document.getElementById('merci').style.display = 'block';
+  ['formulaire','barre','etiq'].forEach(id => document.getElementById(id).style.display = 'none');
+  document.querySelector('.entete').style.display = 'none';
+}
+</script>
+</body>
+</html>
