@@ -143,7 +143,15 @@ textarea{min-height:90px;resize:vertical}
     <h2>Votre musique 🎵</h2>
     <p class="aide">Elle se lance quand vos invités touchent « Ouvrir l'invitation ».</p>
     <label class="champ" for="musique">Quelle musique souhaitez-vous ?</label>
-    <input id="musique" type="text" name="Musique souhaitée" placeholder="Titre et chanteur, ou lien YouTube" required>
+    <input id="musique" type="text" name="Musique souhaitée" placeholder="Titre et chanteur" required>
+    <label class="depot" for="mp3" style="margin-top:16px">
+      <div class="gros">🎶</div>
+      <strong>Envoyer votre chanson (fichier MP3)</strong>
+      <div style="color:var(--doux);font-size:.88rem">facultatif · 12 Mo maximum</div>
+      <input id="mp3" type="file" name="Chanson MP3" accept="audio/*,.mp3,.m4a">
+    </label>
+    <div class="nomfichier" id="nommp3"></div>
+    <div class="erreur" id="errmp3">Ce fichier est trop lourd (12 Mo maximum).</div>
     <div class="erreur">Indiquez la musique souhaitée.</div>
     <div class="nav"><button type="button" class="btn retour">←</button><button type="button" class="btn suivant">Continuer →</button></div>
   </section>
@@ -359,6 +367,15 @@ champPdf.addEventListener('change', () => {
   document.getElementById('nompdf').textContent = f ? '✓ ' + f.name : '';
 });
 
+/* Chanson MP3 */
+const champMp3 = document.getElementById('mp3');
+champMp3.addEventListener('change', () => {
+  const f = champMp3.files[0], err = document.getElementById('errmp3');
+  err.style.display = 'none';
+  if (f && f.size > 12*1024*1024){ champMp3.value=''; document.getElementById('nommp3').textContent=''; err.style.display='block'; return; }
+  document.getElementById('nommp3').textContent = f ? '✓ ' + f.name : '';
+});
+
 /* Étapes */
 const etapes = [...document.querySelectorAll('.etape')];
 let courante = 0;
@@ -371,7 +388,7 @@ function montrer(i){
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 function valide(i){
-  const e = etapes[i], err = e.querySelector('.erreur:not(#errpdf)');
+  const e = etapes[i], err = e.querySelector('.erreur:not(#errpdf):not(#errmp3):not(#errenvoi)');
   let ok = true;
   if (i === 1) ok = !!document.getElementById('stylechoisi').value;
   e.querySelectorAll('input[required]').forEach(c => {
