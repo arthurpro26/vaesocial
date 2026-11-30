@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Celia &amp; Celio · Mariage à Tunis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#1f5ea8;--bleu-fonce:#173f6e;--rose:#cf5f86;--sable:#f8f3ea;--papier:#fffdf8;--encre:#2c3440;--doux:#6f7782}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papier);color:var(--encre);font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.6;overflow-x:hidden}
+body.ferme{overflow:hidden}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.petit{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+
+/* Couverture */
+#couverture{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;
+  background:linear-gradient(rgba(255,253,248,.55),rgba(255,253,248,.82)),url('mariage-celia-celio-sidi-bou-said.jpg') center/cover;transition:opacity 1.1s ease, visibility 1.1s}
+#couverture.parti{opacity:0;visibility:hidden}
+#couverture .noms{font-size:clamp(3.4rem,13vw,6rem);color:var(--bleu-fonce);line-height:1.05;margin:16px 0 8px}
+#couverture .date{color:var(--bleu-fonce);margin-bottom:34px}
+.ouvrir{font-family:'Jost',sans-serif;font-size:.95rem;letter-spacing:.12em;background:var(--bleu);color:#fff;border:none;border-radius:999px;padding:17px 34px;cursor:pointer;box-shadow:0 10px 30px rgba(31,94,168,.3);transition:transform .2s,background .2s}
+.ouvrir:hover{transform:translateY(-2px);background:var(--bleu-fonce)}
+.note-son{font-family:'Jost',sans-serif;font-size:.78rem;color:var(--doux);margin-top:14px}
+
+#son{position:fixed;top:16px;right:16px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid rgba(31,94,168,.25);background:rgba(255,255,255,.9);color:var(--bleu);font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:30;background:rgba(255,253,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid #ece4d6;display:flex;justify-content:center;gap:clamp(14px,3vw,34px);padding:16px 60px 14px;flex-wrap:wrap}
+nav a{font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--encre);text-decoration:none}
+nav a:hover{color:var(--rose)}
+
+/* Accueil */
+.accueil{text-align:center;padding:40px 20px 30px}
+.accueil img{width:min(980px,100%);display:block;margin:0 auto;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.accueil .noms{font-size:clamp(3.6rem,11vw,6.4rem);color:var(--bleu-fonce);line-height:1;margin-top:-10px}
+.accueil .ligne{color:var(--rose);margin:14px 0 6px}
+.accueil .quand{font-size:1.35rem;letter-spacing:.04em}
+
+.filet{display:flex;align-items:center;justify-content:center;gap:14px;margin:56px auto;color:var(--rose)}
+.filet::before,.filet::after{content:"";width:80px;height:1px;background:linear-gradient(90deg,transparent,#d9a6b6)}
+.filet::after{transform:scaleX(-1)}
+
+section.bloc{max-width:760px;margin:0 auto;padding:0 22px;text-align:center}
+section.bloc h2{font-family:'Pinyon Script',cursive;font-weight:400;font-size:clamp(2.6rem,7vw,3.4rem);color:var(--bleu);line-height:1.1;margin-bottom:6px}
+section.bloc .sous{color:var(--doux);font-style:italic;margin-bottom:26px}
+
+/* Compte à rebours */
+.rebours{display:flex;justify-content:center;gap:clamp(18px,5vw,46px)}
+.rebours div{min-width:64px}
+.rebours b{display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(2.2rem,7vw,3rem);color:var(--bleu-fonce);line-height:1}
+.rebours span{font-family:'Jost',sans-serif;font-size:.66rem;letter-spacing:.25em;text-transform:uppercase;color:var(--doux)}
+
+/* Programme */
+.programme{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:center}
+@media(max-width:620px){.programme{grid-template-columns:1fr}}
+.evt{background:var(--sable);border-radius:200px 200px 18px 18px;padding:46px 22px 28px;border:1px solid #efe5d3}
+.evt .nom{font-family:'Pinyon Script',cursive;font-size:2.4rem;color:var(--rose);line-height:1}
+.evt .jour{font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;margin:14px 0 4px}
+.evt .lieu{color:var(--doux);font-style:italic}
+
+.carte-info{background:var(--sable);border:1px solid #efe5d3;border-radius:18px;padding:26px 24px;margin-bottom:14px;text-align:left}
+.carte-info strong{font-family:'Jost',sans-serif;font-weight:500;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bleu-fonce);display:block;margin-bottom:6px}
+.carte-info p{color:var(--encre)}
+.carte-info .a-venir{color:var(--doux);font-style:italic}
+
+.plan{border-radius:18px;overflow:hidden;border:1px solid #efe5d3;height:320px}
+.plan iframe{width:100%;height:100%;border:0;filter:saturate(.75)}
+
+.adultes{font-style:italic;color:var(--doux);max-width:520px;margin:0 auto}
+
+/* Réponse */
+.reponse{position:relative;background:var(--sable);border:1px solid #efe5d3;border-radius:22px;padding:34px 24px;text-align:left;overflow:hidden}
+.porte{height:210px;border-radius:120px 120px 12px 12px;margin:0 auto 24px;width:150px;background:url('mariage-celia-celio-sidi-bou-said.jpg') -132px -300px/1050px auto no-repeat;border:4px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+label.ch{display:block;font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:16px 0 6px;color:var(--bleu-fonce)}
+.reponse input[type=text],.reponse input[type=tel],.reponse input[type=email],.reponse textarea,.reponse select{width:100%;padding:13px 14px;border:1px solid #e3d8c4;border-radius:12px;background:#fff;font:inherit;font-size:1.05rem;color:var(--encre)}
+.reponse textarea{min-height:90px}
+.choix{display:flex;gap:10px;flex-wrap:wrap}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix label{cursor:pointer;padding:10px 20px;border-radius:999px;border:1px solid #e3d8c4;background:#fff;font-family:'Jost',sans-serif;font-size:.9rem}
+.choix input:checked + label{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.choix input:focus-visible + label{outline:2px solid var(--rose);outline-offset:2px}
+.ligne-evt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid #eadfcb}
+.ligne-evt:first-of-type{border-top:none}
+.ligne-evt .titre{font-size:1.15rem}
+.ligne-evt select{width:auto;min-width:120px}
+.envoyer{display:block;width:100%;margin-top:24px;padding:17px;border:none;border-radius:999px;background:var(--bleu);color:#fff;font-family:'Jost',sans-serif;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.envoyer:disabled{opacity:.6}
+.msg{margin-top:14px;font-family:'Jost',sans-serif;font-size:.9rem;display:none}
+.msg.ok{color:#2f7a4f;display:block}.msg.ko{color:#b3261e;display:block}
+
+footer{text-align:center;padding:70px 20px 50px}
+footer .script{font-size:2.6rem;color:var(--bleu-fonce)}
+
+.apparait{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.apparait.vu{opacity:1;transform:none}
+</style>
+</head>
+<body class="ferme">
+
+<div id="couverture">
+  <div class="petit" style="color:var(--rose)">Vous êtes invités au mariage de</div>
+  <div class="noms script">Celia &amp; Celio</div>
+  <div class="date petit">25 janvier 2027 · Tunis</div>
+  <button class="ouvrir" id="ouvrir" type="button">Ouvrir l'invitation 💌</button>
+  <div class="note-son">🎵 Avec le son, c'est encore mieux</div>
+</div>
+
+<button id="son" type="button" aria-label="Couper la musique">♪</button>
+<audio id="musique" src="mariage-celia-celio.mp3" loop preload="auto"></audio>
+
+<nav>
+  <a href="#programme">Programme</a>
+  <a href="#voyage">Voyage</a>
+  <a href="#hotels">Hôtels</a>
+  <a href="#plan">Plan</a>
+  <a href="#reponse">Réponse</a>
+</nav>
+
+<header class="accueil">
+  <img src="mariage-celia-celio-sidi-bou-said.jpg" alt="Aquarelle de Sidi Bou Saïd, portes bleues et bougainvilliers">
+  <div class="petit ligne">Nous nous marions</div>
+  <h1 class="noms script">Celia &amp; Celio</h1>
+  <p class="quand">25 janvier 2027 · Tunis</p>
+</header>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait">
+  <h2>Le grand jour approche</h2>
+  <div class="rebours" id="rebours">
+    <div><b id="j">–</b><span>jours</span></div>
+    <div><b id="h">–</b><span>heures</span></div>
+    <div><b id="m">–</b><span>minutes</span></div>
+  </div>
+</section>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait" id="programme">
+  <h2>Le programme</h2>
+  <p class="sous">Deux jours pour célébrer ensemble</p>
+  <div class="programme">
+    <div class="evt"><div class="nom">La Mairie</div><div class="jour">24 janvier · 16h00</div><div class="lieu">Tunis · lieu communiqué prochainement</div></div>
+    <div class="evt"><div class="nom">Le Mariage</div><div class="jour">25 janvier</div><div class="lieu">Tunis · lieu communiqué prochainement</div></div>
+  </div>
+</section>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait" id="voyage">
+  <h2>Votre voyage</h2>
+  <p class="sous">Rejoindre Tunis</p>
+  <div class="carte-info"><strong>✈︎ En avion</strong><p>Arrivée à l'aéroport international de Tunis-Carthage, à quelques kilomètres du centre de Tunis.</p></div>
+  <div class="carte-info"><strong>🚐 Navettes</strong><p class="a-venir">Les horaires des navettes seront indiqués ici prochainement.</p></div>
+</section>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait" id="hotels">
+  <h2>Où dormir</h2>
+  <p class="sous">Nos adresses conseillées</p>
+  <div class="carte-info"><strong>Hôtels</strong><p class="a-venir">La liste des hôtels et leurs contacts de réservation arrivent très bientôt.</p></div>
+</section>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait" id="plan">
+  <h2>Nous trouver</h2>
+  <p class="sous">Tunis</p>
+  <div class="plan"><iframe loading="lazy" title="Plan de Tunis" src="https://maps.google.com/maps?q=Tunis&z=12&output=embed"></iframe></div>
+</section>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait">
+  <p class="adultes">Nous avons choisi de célébrer notre mariage entre adultes. Merci de votre compréhension.</p>
+</section>
+
+<div class="filet">✿</div>
+
+<section class="bloc apparait" id="reponse">
+  <h2>Serez-vous des nôtres&nbsp;?</h2>
+  <p class="sous">Merci de nous répondre dès que possible</p>
+  <form class="reponse" id="formreponse" novalidate>
+    <div class="porte" aria-hidden="true"></div>
+    <input type="hidden" name="_sujet" value="💌 Réponse invité — Mariage Celia & Celio">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <label class="ch" for="nom">Vos prénom et nom</label>
+    <input id="nom" type="text" name="Invité" required>
+    <label class="ch" for="tel">Votre téléphone</label>
+    <input id="tel" type="tel" name="Téléphone invité" required>
+
+    <label class="ch">Votre présence</label>
+    <div class="ligne-evt"><div class="titre">La Mairie · 24 janvier</div>
+      <select name="Mairie — nombre de personnes" aria-label="Mairie : nombre de personnes"><option value="Absent">Je ne viens pas</option><option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option></select></div>
+    <div class="ligne-evt"><div class="titre">Le Mariage · 25 janvier</div>
+      <select name="Mariage — nombre de personnes" aria-label="Mariage : nombre de personnes"><option value="Absent">Je ne viens pas</option><option>1 personne</option><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option></select></div>
+
+    <label class="ch" for="mot">Un mot pour les mariés</label>
+    <textarea id="mot" name="Mot pour les mariés"></textarea>
+    <button class="envoyer" type="submit" id="btnreponse">Envoyer ma réponse</button>
+    <div class="msg" id="msgreponse"></div>
+  </form>
+</section>
+
+<footer>
+  <div class="script">Celia &amp; Celio</div>
+  <div class="petit" style="color:var(--doux);margin-top:8px">Avec tout notre amour</div>
+</footer>
+
+<script>
+/* Ouverture + musique */
+const audio = document.getElementById('musique'), son = document.getElementById('son');
+document.getElementById('ouvrir').addEventListener('click', () => {
+  document.getElementById('couverture').classList.add('parti');
+  document.body.classList.remove('ferme');
+  audio.volume = 0.7;
+  audio.play().then(() => { son.style.display = 'flex'; }).catch(() => {});
+});
+son.addEventListener('click', () => {
+  if (audio.paused){ audio.play(); son.textContent = '♪'; son.setAttribute('aria-label','Couper la musique'); }
+  else { audio.pause(); son.textContent = '✕'; son.setAttribute('aria-label','Remettre la musique'); }
+});
+
+/* Compte à rebours */
+const cible = new Date('2027-01-25T00:00:00+01:00').getTime();
+function tic(){
+  const d = Math.max(0, cible - Date.now());
+  document.getElementById('j').textContent = Math.floor(d/864e5);
+  document.getElementById('h').textContent = String(Math.floor(d/36e5)%24).padStart(2,'0');
+  document.getElementById('m').textContent = String(Math.floor(d/6e4)%60).padStart(2,'0');
+}
+tic(); setInterval(tic, 30000);
+
+/* Apparition au défilement */
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('vu'); obs.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.apparait').forEach(el => obs.observe(el));
+
+/* Réponse des invités */
+document.getElementById('formreponse').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, msg = document.getElementById('msgreponse'), b = document.getElementById('btnreponse');
+  msg.className = 'msg';
+  if (!f.nom.value.trim() || !f.tel.value.trim()){ msg.textContent = 'Merci d’indiquer votre nom et votre téléphone.'; msg.className = 'msg ko'; return; }
+  b.disabled = true; b.textContent = 'Envoi…';
+  try {
+    const r = await fetch('/api/mariage', {method:'POST', body:new FormData(f)});
+    if (!r.ok) throw 0;
+    f.reset(); msg.textContent = 'Merci ! Votre réponse a bien été envoyée aux mariés 💙'; msg.className = 'msg ok';
+  } catch { msg.textContent = 'L’envoi n’a pas abouti, merci de réessayer.'; msg.className = 'msg ko'; }
+  b.disabled = false; b.textContent = 'Envoyer ma réponse';
+});
+</script>
+</body>
+</html>
