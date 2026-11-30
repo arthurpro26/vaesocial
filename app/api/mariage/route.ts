@@ -10,7 +10,7 @@ import { isRateLimited } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 
 const DESTINATAIRE = process.env.LEADS_RECIPIENT_EMAIL || "arthurpro@avenir-professionnel.fr";
-const MAX_FICHIERS = 11; // 10 photos + 1 PDF
+const MAX_FICHIERS = 12; // 10 photos + 1 PDF + 1 MP3
 const MAX_TOTAL = 20 * 1024 * 1024; // 20 Mo
 
 const echap = (s: string) =>
@@ -43,7 +43,11 @@ export async function POST(request: NextRequest) {
       continue;
     }
     if (!valeur.size) continue;
-    const typeOk = valeur.type.startsWith("image/") || valeur.type === "application/pdf";
+    const typeOk =
+      valeur.type.startsWith("image/") ||
+      valeur.type.startsWith("audio/") ||
+      valeur.type === "application/pdf" ||
+      /\.(mp3|m4a)$/i.test(valeur.name || "");
     if (!typeOk || pieces.length >= MAX_FICHIERS) continue;
     total += valeur.size;
     if (total > MAX_TOTAL) {
@@ -58,6 +62,7 @@ export async function POST(request: NextRequest) {
 
   const get = (k: string) => lignes.find(([c]) => c === k)?.[1] || "";
   const couple = [get("Prénom 1"), get("Prénom 2")].filter(Boolean).join(" & ") || "Couple";
+  const sujetPage = String(form.get("_sujet") || "").trim().slice(0, 150);
   const emailClient = get("email");
 
   const texte = lignes.map(([c, v]) => `${c} : ${v}`).join("\n") + `\n\nFichiers joints : ${pieces.length}`;
@@ -94,7 +99,7 @@ export async function POST(request: NextRequest) {
       from: process.env.LEADS_FROM_EMAIL || SMTP_USER,
       to: DESTINATAIRE,
       replyTo: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailClient) ? emailClient : undefined,
-      subject: `💍 Nouveau questionnaire site de mariage — ${couple}`,
+      subject: sujetPage || `💍 Nouveau questionnaire site de mariage — ${couple}`,
       text: texte,
       html,
       attachments: pieces,
