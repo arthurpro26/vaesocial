@@ -188,11 +188,14 @@ footer .script{font-size:2.6rem;color:var(--bleu-fonce)}
   <form class="reponse" id="formreponse" novalidate>
     <div class="porte" aria-hidden="true"></div>
     <input type="hidden" name="_sujet" value="💌 Réponse invité — Mariage Celia & Celio">
+    <input type="hidden" name="_site" value="celia-celio">
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <label class="ch" for="nom">Vos prénom et nom</label>
     <input id="nom" type="text" name="Invité" required>
     <label class="ch" for="tel">Votre téléphone</label>
     <input id="tel" type="tel" name="Téléphone invité" required>
+    <label class="ch" for="mail">Votre e-mail</label>
+    <input id="mail" type="email" name="email" required>
 
     <label class="ch">Votre présence</label>
     <div class="ligne-evt"><div class="titre">La Mairie · 24 janvier</div>
@@ -245,12 +248,12 @@ document.getElementById('formreponse').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, msg = document.getElementById('msgreponse'), b = document.getElementById('btnreponse');
   msg.className = 'msg';
-  if (!f.nom.value.trim() || !f.tel.value.trim()){ msg.textContent = 'Merci d’indiquer votre nom et votre téléphone.'; msg.className = 'msg ko'; return; }
+  if (!f.nom.value.trim() || !f.tel.value.trim() || !f.mail.checkValidity() || !f.mail.value.trim()){ msg.textContent = 'Merci d’indiquer votre nom, votre téléphone et votre e-mail.'; msg.className = 'msg ko'; return; }
   b.disabled = true; b.textContent = 'Envoi…';
   try {
     const r = await fetch('/api/mariage', {method:'POST', body:new FormData(f)});
     if (!r.ok) throw 0;
-    f.reset(); msg.textContent = 'Merci ! Votre réponse a bien été envoyée aux mariés 💙'; msg.className = 'msg ok';
+    f.reset(); msg.textContent = 'Merci ! Votre réponse a bien été envoyée aux mariés 💙 Vous allez recevoir une confirmation par e-mail.'; msg.className = 'msg ok';
   } catch { msg.textContent = 'L’envoi n’a pas abouti, merci de réessayer.'; msg.className = 'msg ko'; }
   b.disabled = false; b.textContent = 'Envoyer ma réponse';
 });
