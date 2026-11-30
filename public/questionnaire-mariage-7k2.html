@@ -145,20 +145,10 @@ textarea{min-height:90px;resize:vertical}
   <!-- ÉTAPE 3 : musique -->
   <section class="etape" data-etape="3">
     <h2>Votre musique 🎵</h2>
-    <p class="aide">Elle se lance quand vos invités ouvrent votre invitation.</p>
-    <div class="cartes">
-      <div class="carte"><input type="radio" id="m1" name="Musique" value="Piano doux" required><label for="m1"><span class="ico">🎹</span><span>Piano doux<small>calme et élégant</small></span></label></div>
-      <div class="carte"><input type="radio" id="m2" name="Musique" value="Violons, classique"><label for="m2"><span class="ico">🎻</span><span>Violons<small>classique, cérémonie</small></span></label></div>
-      <div class="carte"><input type="radio" id="m3" name="Musique" value="Oriental"><label for="m3"><span class="ico">🪘</span><span>Oriental<small>festif, henné</small></span></label></div>
-      <div class="carte"><input type="radio" id="m4" name="Musique" value="Musique juive / hébraïque"><label for="m4"><span class="ico">✡️</span><span>Musique juive<small>hébraïque, houppa</small></span></label></div>
-      <div class="carte"><input type="radio" id="m5" name="Musique" value="Pop romantique"><label for="m5"><span class="ico">💕</span><span>Pop romantique<small>moderne et douce</small></span></label></div>
-      <div class="carte"><input type="radio" id="m6" name="Musique" value="Pas de musique"><label for="m6"><span class="ico">🔇</span><span>Pas de musique</span></label></div>
-    </div>
-    <div style="margin-top:18px">
-      <label class="champ" for="chanson">Vous avez déjà votre chanson ? (facultatif)</label>
-      <input id="chanson" type="text" name="Chanson choisie" placeholder="Titre et chanteur, ou lien YouTube">
-    </div>
-    <div class="erreur">Choisissez une musique (ou « Pas de musique »).</div>
+    <p class="aide">Elle se lance quand vos invités touchent « Ouvrir l'invitation ».</p>
+    <label class="champ" for="musique">Quelle musique souhaitez-vous ?</label>
+    <input id="musique" type="text" name="Musique souhaitée" placeholder="Titre et chanteur, ou lien YouTube" required>
+    <div class="erreur">Indiquez la musique souhaitée.</div>
     <div class="nav"><button type="button" class="btn retour">←</button><button type="button" class="btn suivant">Continuer →</button></div>
   </section>
 
@@ -309,6 +299,11 @@ function ouvrirApercu(id){
       </div>
     </div>
     <div style="padding-top:18px"><button type="button" class="choisir-ce" style="background:${t.texte};color:${t.fond}">Je choisis ce style</button></div>`;
+  const couv = document.createElement('div');
+  couv.style.cssText = `position:absolute;inset:0;z-index:4;background:${t.fond};color:${t.texte};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:${t.corps}`;
+  couv.innerHTML = `<div style="color:${t.accent};font-size:2rem">${t.deco}</div><div style="font-family:${t.titre};font-size:2.6rem;margin:12px 0 26px">${a} &amp; ${b}</div><button type="button" style="background:${t.bouton};color:${t.btxt};border:none;padding:15px 30px;border-radius:99px;font:500 1rem 'Jost',sans-serif;cursor:pointer">Ouvrir l'invitation 💌</button><div style="margin-top:14px;font-size:.8rem;opacity:.7;font-family:'Jost',sans-serif">🎵 la musique démarre à l'ouverture</div>`;
+  couv.querySelector('button').onclick = () => { couv.style.transition = 'opacity .6s'; couv.style.opacity = '0'; setTimeout(() => couv.remove(), 600); };
+  cadre.prepend(couv);
   cadre.querySelector('.fermer').onclick = fermerApercu;
   cadre.querySelector('.choisir-ce').onclick = () => { selectionner(id); fermerApercu(); };
   apercu.classList.add('ouvert');
