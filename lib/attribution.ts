@@ -22,7 +22,18 @@
  *
  * Aucune donnée personnelle : identifiants techniques de clic et de mot clé,
  * conservés 90 jours au plus (durée de validité d'un gclid côté Google).
+ *
+ * CNIL (13/12/2026) : mémoriser ces identifiants dans le navigateur et les
+ * rattacher au lead est un traceur soumis au consentement (article 82 de la loi
+ * Informatique et libertés ; l'exemption « mesure d'audience » ne s'applique pas
+ * dès qu'on rattache à une personne). Donc RIEN n'est écrit tant que le visiteur
+ * n'a pas cliqué « Accepter » dans le bandeau : captureAttribution() ne fait rien
+ * sans accord, et components/AttributionCapture.tsx la relance au moment où il
+ * accepte (l'adresse porte encore le gclid sur la page d'arrivée). Sans accord,
+ * le lead part normalement, sans attribution. Un refus ou un choix expiré efface
+ * ce qui avait été mémorisé.
  */
+import { consentementAccepte } from "@/components/consent/consent-config";
 
 export const ATTRIBUTION_STORAGE_KEY = "vaesocial_attribution_v1";
 const DUREE_MAX_MS = 90 * 24 * 3600 * 1000;
@@ -163,6 +174,10 @@ function gclidDuCookie(): string | undefined {
  */
 export function captureAttribution(): void {
   if (typeof window === "undefined") return;
+  if (!consentementAccepte()) {
+    effacerAttribution();
+    return;
+  }
   try {
     const sp = new URLSearchParams(window.location.search);
     captureSource(sp);
@@ -187,12 +202,21 @@ export function captureAttribution(): void {
   }
 }
 
+/** Efface l'attribution et l'origine mémorisées (refus, choix expiré ou jamais donné). */
+export function effacerAttribution(): void {
+  try {
+    window.localStorage.removeItem(ATTRIBUTION_STORAGE_KEY);
+    window.localStorage.removeItem(SOURCE_STORAGE_KEY);
+  } catch {}
+}
+
 /**
  * Attribution à joindre au lead au moment de l'envoi. Toujours un objet
  * (éventuellement vide) : n'échoue jamais.
  */
 export function readAttribution(): Attribution {
   if (typeof window === "undefined") return {};
+  if (!consentementAccepte()) return {};
   try {
     const stocke = lireStockage();
     const resultat: Attribution = {};

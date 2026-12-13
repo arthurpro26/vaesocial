@@ -320,6 +320,97 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
       "🌟 À domicile, en EHPAD, en crèche ou à l'école : le DEAES vous ouvre des terrains d'action très différents, à choisir selon ce qui vous fait vibrer.",
     // 23/11/2026 : photo d'illustration (IA) partagée avec la page DEAS — même terrain (EHPAD).
     photoMetier: { base: "/photos/vae-deaes-photo", alt: "Une accompagnante propose une activité à deux personnes âgées", credit: "Age Cymru" },
+    // 13/12/2026 (lot SEO : une partie propre à chaque diplôme, pour que Google ne voie plus
+    // des pages diplôme presque identiques). Sources relues le 13/12/2026 : fiche RNCP42423
+    // (France compétences, active, publiée le 22/06/2026, parcours depuis le 01/09/2026,
+    // certificateur : ministère chargé de la solidarité ; arrêté du 30 août 2021 ; cinq blocs ;
+    // prérequis à la validation : détenir l'AFGSU 2 ; voie « par expérience » : oui ; jury
+    // nommé par le représentant de l'État dans la région). Intitulés des blocs recopiés de la
+    // fiche ; pistes et exemples = conseil de méthode, pas des citations.
+    referentiel: {
+      titre: "Votre expérience couvre‑t‑elle les cinq blocs du DEAES ?",
+      intro:
+        "Le DEAES (arrêté du 30 août 2021) compte cinq blocs de compétences, les mêmes à domicile, en établissement et à l'école. Pour chaque bloc, voici l'intitulé officiel, le type de situation de votre parcours qui le prouve, et des exemples concrets. Vous n'avez pas besoin de tout cocher aujourd'hui : c'est ce qu'on regarde ensemble pendant la visio.",
+      conclusion:
+        "Vous vous reconnaissez dans trois ou quatre blocs, pas dans les cinq ? C'est fréquent. Pendant la visio, votre accompagnatrice reprend votre expérience bloc par bloc, vous dit si elle suffit pour le DEAES, et ce qu'il faudrait compléter le cas échéant.",
+      blocs: [
+        {
+          intitule: "Accompagnement de la personne dans les actes essentiels de la vie quotidienne",
+          piste: "Une situation où vous aidez une personne pour un geste du quotidien, en lui laissant faire ce qu'elle peut faire seule.",
+          exemples:
+            "Une aide à la toilette ou à l'habillage où vous respectez la pudeur et le rythme de la personne ; un repas adapté à un régime ou à une difficulté pour avaler ; un transfert du lit au fauteuil fait en sécurité.",
+        },
+        {
+          intitule:
+            "Accompagnement de la personne dans les actes de la vie quotidienne dans le respect de cette personne et des règles d'hygiène et de sécurité",
+          piste: "Une situation où vous avez protégé la personne : un risque repéré, une règle d'hygiène appliquée, un refus respecté.",
+          exemples:
+            "Un risque de chute que vous avez signalé et réduit au domicile ; l'entretien du linge ou du logement fait selon les règles d'hygiène ; une personne qui refuse un soin, et la façon dont vous avez réagi.",
+        },
+        {
+          intitule: "Accompagnement à la vie sociale et relationnelle de la personne",
+          piste: "Une situation où vous avez aidé la personne à garder du lien : avec sa famille, avec les autres, avec l'extérieur.",
+          exemples:
+            "Une activité ou une sortie que vous avez proposée pour rompre l'isolement ; un échange délicat avec un proche ; un enfant que vous avez aidé à trouver sa place dans la classe ou dans le groupe.",
+        },
+        {
+          intitule: "Positionnement en tant que travailleur social dans son contexte d'intervention",
+          piste: "Une situation qui montre que vous connaissez votre rôle, ses limites, et les droits de la personne accompagnée.",
+          exemples:
+            "Une demande à laquelle vous n'avez pas répondu seul·e parce qu'elle dépassait votre fonction ; une information confidentielle que vous avez protégée ; la façon dont vous adaptez votre posture d'une personne à l'autre.",
+        },
+        {
+          intitule:
+            "Travail en équipe pluri-professionnelle, gestion des risques et traitement des informations liées à l'accompagnement de la personne",
+          piste: "Une situation où l'information est passée entre vous et les autres professionnels, et a changé l'accompagnement.",
+          exemples:
+            "Une transmission écrite ou orale (cahier de liaison, logiciel, réunion) ; un changement d'état de santé que vous avez repéré et fait remonter ; votre place dans une réunion avec l'infirmière, l'enseignant ou le coordinateur.",
+        },
+      ],
+      sourceLabel: "Arrêté du 30 août 2021 (fiche RNCP42423, France compétences)",
+      sourceUrl: "https://www.francecompetences.fr/recherche/rncp/42423/",
+    },
+    enPratique: {
+      titre: "La VAE DEAES en pratique",
+      etapes: [
+        {
+          titre: "Qui peut se lancer",
+          texte:
+            "Il n'y a plus de durée minimale d'expérience. Ce qui compte, c'est le lien direct entre ce que vous faites et le métier : aider au quotidien des personnes âgées, malades ou en situation de handicap, à domicile, en établissement ou à l'école. L'expérience peut être salariée, bénévole ou d'aidant.",
+        },
+        {
+          titre: "Livret 1 : la recevabilité",
+          texte:
+            "Vous décrivez vos expériences, et le certificateur vérifie qu'elles correspondent au métier. Il ne juge pas encore vos compétences. Le DEAES est délivré au nom du ministère chargé des solidarités.",
+          lien: { href: "/blog/recevabilite-vae-guide-complet", label: "Ce que vérifie la recevabilité" },
+        },
+        {
+          titre: "Livret 2 : votre dossier",
+          texte:
+            "Vous racontez, à la première personne, des situations réelles de votre travail, choisies pour couvrir les cinq blocs. France VAE compte en moyenne 4 à 6 mois de rédaction, à raison de 2 à 4 heures par semaine.",
+          lien: { href: "/blog/livret-2-vae-guide-complet", label: "Remplir le livret 2" },
+        },
+        {
+          titre: "Le jury",
+          texte:
+            "Le jury, nommé par l'État dans votre région, lit votre dossier, puis vous reçoit en entretien. Il peut valider tout le diplôme, une partie des blocs, ou refuser. Un bloc validé reste acquis.",
+          lien: { href: "/blog/jury-vae-entretien-deroule-frais", label: "Comment se passe le jury" },
+        },
+        {
+          titre: "Un point à préparer : l'AFGSU 2",
+          texte:
+            "La fiche officielle du DEAES demande de détenir l'AFGSU de niveau 2 (attestation de formation aux gestes et soins d'urgence) pour obtenir le diplôme. C'est une formation courte, à part de la VAE : on vérifie avec vous pendant la visio si vous l'avez déjà, et sinon comment l'obtenir à temps.",
+        },
+      ],
+      agentsPublics:
+        "Vous êtes AESH ou agent public (hôpital, EHPAD public, collectivité) ? C'est le même diplôme, mais la démarche passe par votre employeur : France VAE n'est pas encore ouvert aux agents publics, et le financement dépend de lui. Pour les AESH, tout est expliqué sur notre page VAE AESH.",
+      sources: [
+        { label: "France compétences, fiche RNCP42423 (DEAES)", url: "https://www.francecompetences.fr/recherche/rncp/42423/" },
+        { label: "France VAE, fiche DEAES", url: "https://vae.gouv.fr/certifications/bb2e7187-476e-478d-ab77-c38a0cd6ae83/" },
+        { label: "Service-Public.fr, fiche VAE", url: "https://www.service-public.gouv.fr/particuliers/vosdroits/F2401" },
+        { label: "France VAE, rédiger son dossier", url: "https://vae.gouv.fr/savoir-plus/articles/rediger-dossier-validation/" },
+      ],
+    },
     faq: [
       {
         question: "Quel est le niveau du DEAES ?",
@@ -337,7 +428,17 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
       {
         question: "Quelle expérience faut-il pour viser le DEAES en VAE ?",
         reponse:
-          "Depuis la réforme de janvier 2024, aucune durée minimale n'est exigée. Une expérience d'accompagnement à domicile, en EHPAD, en structure pour le handicap ou en tant qu'AESH peut suffire à être recevable.",
+          "Il n'y a plus de durée minimale d'expérience. Une expérience d'accompagnement à domicile, en EHPAD, en structure pour le handicap ou en tant qu'AESH peut suffire à être recevable, si elle est en lien direct avec le métier.",
+      },
+      {
+        question: "Faut-il un diplôme de secourisme pour obtenir le DEAES ?",
+        reponse:
+          "Oui : la fiche officielle du DEAES (RNCP42423) demande de détenir l'AFGSU de niveau 2, l'attestation de formation aux gestes et soins d'urgence. Elle s'obtient par une formation courte, à part de la VAE. Pendant la visio, on vérifie si vous l'avez déjà et, sinon, comment l'obtenir avant le jury.",
+      },
+      {
+        question: "Peut-on valider seulement une partie du DEAES ?",
+        reponse:
+          "Oui. Le jury peut valider le diplôme entier ou seulement certains des cinq blocs. Un bloc validé reste acquis, et vous complétez ensuite les blocs manquants. Notre accompagnement continue quelle que soit la décision du jury.",
       },
       {
         question: "Le DEAES obtenu par VAE permet-il d'évoluer ensuite vers le DEES ?",

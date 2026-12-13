@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import {
+import { CONSENT_ACCEPTED_EVENT,
   CONSENT_MAX_AGE_JOURS,
   CONSENT_REOPEN_EVENT,
   CONSENT_STORAGE_KEY,
@@ -58,6 +58,11 @@ export default function CookieBanner() {
     } catch {}
     appliquer(choix);
     setVisible(false);
+    if (choix === "accepte") {
+      try {
+        window.dispatchEvent(new Event(CONSENT_ACCEPTED_EVENT));
+      } catch {}
+    }
   }
 
   if (!visible) return null;
