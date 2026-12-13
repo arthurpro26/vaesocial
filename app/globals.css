@@ -243,3 +243,30 @@ body {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* 13/12/2026 — Illustrations des chiffres (components/sections/ChiffreIllustration.tsx). */
+.ill-trace {
+  stroke-dasharray: 100;
+  animation: ill-trace 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ill-trace {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.ill-pop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: ill-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.3) both;
+}
+@keyframes ill-pop {
+  from { opacity: 0; scale: 0.4; }
+  to { opacity: 1; scale: 1; }
+}
+.ill-fade { animation: ill-fade 1s ease-out both; }
+@keyframes ill-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ill-anim { animation: none !important; }
+}

@@ -1,3 +1,4 @@
+import ChiffreIllustration from "@/components/sections/ChiffreIllustration";
 import BrandIcon from "@/components/BrandIcon";
 import Eyebrow from "@/components/Eyebrow";
 import { TINTS } from "@/components/Kit";
@@ -23,9 +24,13 @@ export default function AccompagnementPanel() {
             quotidien des éducateurs spécialisés, des internats, des assistantes sociales : les échanges sont concrets,
             pas théoriques.
           </p>
-          <div className="mt-6 flex items-center gap-4 rounded-2xl bg-brand-900 p-4 shadow-sm">
-            <span className="whitespace-nowrap font-display text-4xl font-semibold text-menthe-400 sm:text-5xl">8 à 15</span>
-            <span className="text-sm leading-snug text-brand-100">personnes à qui l&apos;équipe explique la VAE, chaque jour.</span>
+          <div className="mt-6 grid items-center gap-4 rounded-2xl bg-brand-900 p-4 shadow-sm sm:grid-cols-[auto_1fr]">
+            {/* 13/12/2026 : le chiffre raconté en dessin (15 silhouettes, 8 pleines). */}
+            <ChiffreIllustration dessin="personnes" className="sm:w-52" />
+            <div>
+              <span className="block whitespace-nowrap font-display text-4xl font-semibold text-menthe-400 sm:text-5xl">8 à 15</span>
+              <span className="mt-1 block text-sm leading-snug text-brand-100">personnes à qui l&apos;équipe explique la VAE, chaque jour.</span>
+            </div>
           </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">

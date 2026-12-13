@@ -11,6 +11,7 @@ import TrustBand from "@/components/sections/TrustBand";
 import TemoignagesSection from "@/components/sections/TemoignagesSection";
 import CtaFinalSection from "@/components/sections/CtaFinalSection";
 import { Ico, TINTS } from "@/components/Kit";
+import ChiffreIllustration from "@/components/sections/ChiffreIllustration";
 import { siteConfig } from "@/lib/site-config";
 import { RESULTATS } from "@/lib/site-data";
 
@@ -43,21 +44,26 @@ const STICKY_HIDE = ["#cta-final", "footer"];
 const CHIFFRES = [
   {
     icon: "users" as const,
+    dessin: "personnes" as const,
     valeur: "8 à 15",
     texte: "personnes aidées chaque jour à comprendre ce qu'est une VAE.",
   },
   {
     icon: "screen" as const,
-    valeur: "40 à 60 min",
+    dessin: "visio" as const,
+    // 13/12/2026 : durée alignée sur la décision d'Arthur (« 40 minutes à 1 heure »).
+    valeur: "40 min à 1 h",
     texte: "de visio avec un·e accompagnateur·rice, avant toute inscription.",
   },
   {
     icon: "award" as const,
+    dessin: "jury" as const,
     valeur: RESULTATS.taux,
     texte: `${RESULTATS.tauxLabel} ${RESULTATS.periode}.`,
   },
   {
     icon: "diploma" as const,
+    dessin: "dossiers" as const,
     valeur: RESULTATS.volume,
     texte: `${RESULTATS.volumeLabel} ${RESULTATS.periode}.`,
   },
@@ -185,11 +191,11 @@ export default function QuiSommesNousPage() {
             </div>
             <dl className="grid grid-cols-2 gap-3 sm:gap-4">
               {CHIFFRES.map((c, i) => {
-                const t = TINTS[i];
                 return (
                   <div key={c.texte} className={`relative overflow-hidden rounded-3xl bg-white p-4 shadow-sm ring-1 ring-brand-900/10 sm:p-6 ${i % 2 === 1 ? "lg:translate-y-6" : ""}`}>
-                    <span className={`flex h-10 w-10 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${t.tile}`}><BrandIcon name={c.icon} className="h-5 w-5" /></span>
-                    <dt className="mt-3 text-3xl font-bold tracking-tight text-brand-900 sm:mt-4 sm:text-4xl">{c.valeur}</dt>
+                    {/* 13/12/2026 : un dessin qui raconte le chiffre, à la place de la petite icône. */}
+                    <ChiffreIllustration dessin={c.dessin} />
+                    <dt className="mt-3 font-display text-3xl font-semibold text-brand-900 sm:mt-4 sm:text-4xl">{c.valeur}</dt>
                     <dd className="mt-1.5 text-[0.8125rem] leading-snug text-slate-700 sm:text-sm">{c.texte}</dd>
                   </div>
                 );
