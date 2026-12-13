@@ -23,14 +23,14 @@ export default function TrustBand() {
               key={x.titre}
               className={`flex min-w-0 items-center gap-2.5 sm:gap-3 ${k > 0 ? "lg:border-l lg:border-white/15 lg:pl-6" : ""}`}
             >
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-white/10 text-brand-100 ring-1 ring-white/15 sm:h-11 sm:w-11">
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-white/10 text-menthe-400 ring-1 ring-white/15 sm:h-11 sm:w-11">
                 <BrandIcon name={x.icon} className="h-5 w-5" />
               </span>
               <span className="text-left">
                 <span className="block text-[0.8rem] font-bold leading-tight sm:text-[0.95rem] xl:whitespace-nowrap">
                   {x.titre}
                 </span>
-                <span className="mt-0.5 block text-xs leading-snug text-brand-200 sm:text-[0.8rem] xl:whitespace-nowrap">
+                <span className="mt-0.5 hidden text-xs leading-snug text-brand-200 sm:block sm:text-[0.8rem] xl:whitespace-nowrap">
                   {x.sousTitre}
                 </span>
               </span>

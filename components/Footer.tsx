@@ -1,7 +1,7 @@
 import Link from "next/link";
+import GererCookiesButton from "@/components/consent/GererCookiesButton";
 import Container from "./Container";
 import Logo from "./Logo";
-import Trico from "./Trico";
 import BrandIcon from "./BrandIcon";
 import { siteConfig } from "@/lib/site-config";
 import { DIPLOMES } from "@/lib/site-data";
@@ -12,7 +12,6 @@ import { DIPLOMES } from "@/lib/site-data";
 export default function Footer() {
   return (
     <footer className="bg-brand-900 text-brand-100">
-      <Trico band className="h-1.5 w-full" />
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="inline-flex items-center py-1">
@@ -86,6 +85,9 @@ export default function Footer() {
               <Link href="/confidentialite" className="inline-block py-2 text-brand-200 hover:text-white">
                 Politique de confidentialité
               </Link>
+            </li>
+            <li>
+              <GererCookiesButton className="inline-block py-2 text-left text-brand-200 hover:text-white" />
             </li>
           </ul>
         </div>

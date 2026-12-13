@@ -40,26 +40,33 @@ const config: Config = {
         // Accent des boutons d'action. 23/11/2026 : bleu institutionnel (maquette 6),
         // à la place du corail/orange. Les boutons posés sur un fond marine
         // (appel final, étape centrale) sont passés en blanc dans leurs composants.
+        // 13/12/2026 — Thème 3 « Énergie » : boutons rose framboise. 600 (#D42A80) garde un
+        // contraste de 4,7:1 avec un texte blanc (norme d'accessibilité AA) ; 400/500 (rose vif)
+        // servent aux mots mis en valeur sur fond prune, jamais pour un texte sur fond blanc.
         accent: {
-          50: "#f3f5f9",
-          100: "#e8eefb",
-          400: "#526eb4",
-          500: "#2e4fa0",
-          600: "#1e3fa0",
-          700: "#182f6e",
-          900: "#0e1a36",
+          50: "#fff0f7",
+          100: "#ffd9eb",
+          400: "#ff73b5",
+          500: "#ff4fa3",
+          600: "#d42a80",
+          700: "#b81f6c",
+          900: "#5c0a35",
         },
+        // Vert menthe : chiffres et petits titres sur fond prune uniquement.
+        menthe: { 300: "#9ff6eb", 400: "#6ef0e0", 500: "#3fd9c6" },
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         logo: ["var(--font-logo)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "system-ui", "sans-serif"],
       },
       // 23/11/2026 — angles sobres (maquette 6 « Fiche officielle ») : les cartes
       // passent de 1 à 1,5 rem d'arrondi à 6 et 8 px, partout, sans toucher aux classes.
+      // 13/12/2026 — Thème 3 « Énergie » : retour à des angles généreux (cartes 16 à 28 px).
       borderRadius: {
-        xl: "0.375rem",
-        "2xl": "0.5rem",
-        "3xl": "0.5rem",
+        xl: "0.875rem",
+        "2xl": "1.125rem",
+        "3xl": "1.5rem",
       },
     },
   },

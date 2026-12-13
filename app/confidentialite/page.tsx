@@ -68,6 +68,12 @@ export default function ConfidentialitePage() {
               afin de mesurer quelles annonces aboutissent à un accompagnement. Ces données ne
               servent à aucune autre finalité.
             </p>
+            <p className="mt-2">
+              Les cookies de Google (mesure des annonces et d&apos;audience) ne sont déposés
+              qu&apos;avec votre accord, donné dans le bandeau affiché à votre première visite.
+              Votre choix est conservé 6 mois. Vous pouvez le modifier à tout moment avec le
+              lien « Gérer les cookies » en bas de chaque page.
+            </p>
           </div>
           <div>
             <h2 className="text-lg font-semibold text-slate-900">Vos droits</h2>

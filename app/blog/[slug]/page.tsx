@@ -9,7 +9,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import RelatedLinks from "@/components/blog/RelatedLinks";
 import ArticleSources from "@/components/blog/ArticleSources";
 import { BLOG_ARTICLES, getArticleBySlug } from "@/lib/blog-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGE } from "@/lib/site-config";
 
 // Page article dédiée (/blog/[slug]) — même pattern que app/[diplome]/page.tsx :
 // une seule route dynamique, pilotée par lib/blog-data.ts, generateStaticParams
@@ -36,6 +36,7 @@ export async function generateMetadata({
     description: article.metaDescription,
     alternates: { canonical: `/blog/${article.slug}` },
     openGraph: {
+      images: [OG_IMAGE],
       type: "article",
       locale: "fr_FR",
       siteName: siteConfig.name,
@@ -45,6 +46,7 @@ export async function generateMetadata({
       publishedTime: article.datePublished,
     },
     twitter: {
+      images: [OG_IMAGE],
       card: "summary_large_image",
       title: article.metaTitle,
       description: article.metaDescription,

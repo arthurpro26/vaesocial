@@ -25,19 +25,41 @@
    800 27 68 61 · 900 20 47 42.
    Contrastes sur blanc : 500 (#2E4FA0) ≈ 7,7:1, 600 à 900 au-dessus de 9:1. */
 :root {
-  --brand-50: 243 245 249;
-  --brand-100: 232 238 251;
-  --brand-200: 201 211 230;
-  --brand-300: 142 156 200;
-  --brand-400: 82 110 180;
-  --brand-500: 46 79 160;
-  --brand-600: 30 63 160;
-  --brand-700: 24 47 110;
-  --brand-800: 20 37 74;
-  --brand-900: 14 26 54;
-  /* Bleu du filet tricolore (components/Trico.tsx). */
+  /* 13/12/2026 — THÈME 3 « ÉNERGIE » (choix d'Arthur, inspiré d'Octopus Energy) :
+     prune / violet. 900 = fond prune #1B0F3F du haut de page. Contrastes sur blanc :
+     500 (#6A4CC2) ≈ 6,3:1, 600 à 900 au-dessus de 8:1.
+     Pour revenir au marine du 23/11 : 50 243 245 249 · 100 232 238 251 · 200 201 211 230 ·
+     300 142 156 200 · 400 82 110 180 · 500 46 79 160 · 600 30 63 160 · 700 24 47 110 ·
+     800 20 37 74 · 900 14 26 54. */
+  --brand-50: 247 244 254;
+  --brand-100: 238 232 252;
+  --brand-200: 220 209 247;
+  --brand-300: 184 166 236;
+  --brand-400: 143 119 216;
+  --brand-500: 106 76 194;
+  --brand-600: 82 51 168;
+  --brand-700: 62 37 133;
+  --brand-800: 42 24 98;
+  --brand-900: 27 15 63;
+  /* Filet tricolore (components/Trico.tsx) : plus affiché depuis le thème 3. */
   --trico-blue: 31 60 136;
   --trico-blue-light: 142 156 200;
+}
+
+/* Thème 3 : titres en Fredoka (arrondie, chaleureuse). Le texte courant reste en Figtree. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+h1.font-bold,
+h2.font-bold,
+h3.font-bold,
+h1.font-extrabold,
+h2.font-extrabold {
+  font-weight: 600;
 }
 
 html {
@@ -130,10 +152,7 @@ body {
    rectangulaires aux angles légèrement arrondis, comme sur la maquette 6. La
    classe `rounded-full` reste utilisée pour les pastilles de logos, les
    puces et les ronds d'icônes (<li>, <span>) : ceux-là ne changent pas. */
-a.rounded-full,
-button.rounded-full {
-  border-radius: 0.375rem;
-}
+/* 13/12/2026 — Thème 3 : les boutons redeviennent des pilules (règle du 23/11 retirée). */
 
 @keyframes step-in {
   from {
@@ -219,17 +238,8 @@ button.rounded-full {
    chevauchement, quel que soit l'interlignage. `box-decoration-break: clone`
    garde la bande propre si le mot clé se coupe sur deux lignes. */
 .mot-cle {
-  background-image: linear-gradient(
-    to top,
-    rgb(232 238 251) 0,
-    rgb(232 238 251) 0.32em,
-    transparent 0.32em
-  );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  /* 13/12/2026 — Thème 3 : plus de surlignage (Arthur trouve que « ça fait trop Claude »).
+     Le mot clé est seulement mis en couleur par sa classe (rose sur fond prune). */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding: 0 0.06em;
-  margin: 0 -0.06em;
-  border-radius: 0.12em;
 }

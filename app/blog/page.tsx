@@ -3,18 +3,20 @@ import Link from "next/link";
 import Container from "@/components/Container";
 import Eyebrow from "@/components/Eyebrow";
 import { getSortedArticles } from "@/lib/blog-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGE } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Blog VAE",
+  // 13/12/2026 : titre allongé (20 caractères avant, Google en affiche environ 60).
+  title: "Blog VAE : livrets, financement et jury",
   description:
     "Financement, réglementation, réforme des diplômes : toute l'actualité de la VAE dans le secteur social et médico-social, expliquée simplement.",
   alternates: { canonical: "/blog" },
   openGraph: {
+    images: [OG_IMAGE],
     type: "website",
     locale: "fr_FR",
     siteName: siteConfig.name,
-    title: "Blog VAE | VAESocial",
+    title: "Blog VAE : livrets, financement et jury | VAESocial",
     description:
       "Financement, réglementation, réforme des diplômes : toute l'actualité de la VAE dans le secteur social et médico-social, expliquée simplement.",
     url: "/blog",

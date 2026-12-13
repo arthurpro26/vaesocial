@@ -36,7 +36,7 @@ export default function TemoignagesSection({
                 key={t.nom}
                 className={
                   fort
-                    ? "relative flex flex-col overflow-hidden rounded-3xl bg-brand-600 p-7 text-white shadow-xl shadow-brand-900/20"
+                    ? "relative flex flex-col overflow-hidden rounded-3xl bg-brand-900 p-7 text-white shadow-xl shadow-brand-900/20"
                     : `relative flex flex-col overflow-hidden rounded-3xl p-7 ring-1 ring-brand-900/5 ${teinte ? "bg-white" : "bg-brand-50"}`
                 }
               >

@@ -23,9 +23,9 @@ export default function AccompagnementPanel() {
             quotidien des éducateurs spécialisés, des internats, des assistantes sociales : les échanges sont concrets,
             pas théoriques.
           </p>
-          <div className="mt-6 flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-brand-900/10">
-            <span className="whitespace-nowrap text-4xl font-bold tracking-tight text-brand-600 sm:text-5xl">8 à 15</span>
-            <span className="text-sm leading-snug text-slate-700">personnes à qui l&apos;équipe explique la VAE, chaque jour.</span>
+          <div className="mt-6 flex items-center gap-4 rounded-2xl bg-brand-900 p-4 shadow-sm">
+            <span className="whitespace-nowrap font-display text-4xl font-semibold text-menthe-400 sm:text-5xl">8 à 15</span>
+            <span className="text-sm leading-snug text-brand-100">personnes à qui l&apos;équipe explique la VAE, chaque jour.</span>
           </div>
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">

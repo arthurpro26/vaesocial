@@ -78,7 +78,7 @@ export default function FinancementSection({ sigle, voletInitial = "prive" }: { 
     <section id="financement" className="scroll-mt-16 bg-brand-50/70 py-12 sm:py-20">
       <span id={ANCRE_PUBLIC} aria-hidden className="block h-0 scroll-mt-28" />
       <Container>
-        <div className="relative overflow-hidden rounded-xl bg-brand-700 px-5 py-10 text-white shadow-2xl shadow-brand-900/25 sm:px-12 sm:py-14">
+        <div className="relative overflow-hidden rounded-3xl bg-brand-900 bg-[radial-gradient(circle_at_90%_10%,rgba(255,79,163,0.22),transparent_38%),radial-gradient(circle_at_5%_95%,rgba(110,240,224,0.12),transparent_40%)] px-5 py-10 text-white shadow-2xl shadow-brand-900/25 sm:px-12 sm:py-14">
           <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full border-[30px] border-white/5" />
           <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full border-[30px] border-white/5" />
           <div

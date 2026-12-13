@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Container from "@/components/Container";
-import Trico from "@/components/Trico";
 import { Ico } from "@/components/Kit";
 
 // Dernier appel à l'action de la page. `id="cta-final"` est lu par le bouton collant mobile (StickyCta)
@@ -9,7 +8,7 @@ import { Ico } from "@/components/Kit";
 export default function CtaFinalSection({
   titre = "Prêt·e à savoir si vous êtes éligible ?",
   texte = "Un conseiller vous recontacte gratuitement, sans engagement, pour faire le point sur votre situation.",
-  cta = "Savoir si je suis éligible",
+  cta = "Tester mon éligibilité",
   href = "#prediagnostic-form",
 }: {
   titre?: string;
@@ -20,20 +19,19 @@ export default function CtaFinalSection({
   return (
     <section id="cta-final" className="bg-white pb-16 sm:pb-24">
       <Container>
-        <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-brand-800 via-brand-700 to-brand-600 px-6 py-12 text-center text-white shadow-2xl shadow-brand-900/25 sm:px-12 sm:py-16">
-          <Trico band onDark className="absolute inset-x-0 bottom-0 h-1.5" />
+        <div className="relative overflow-hidden rounded-3xl bg-brand-900 bg-[radial-gradient(circle_at_85%_15%,rgba(255,79,163,0.28),transparent_40%),radial-gradient(circle_at_10%_95%,rgba(110,240,224,0.16),transparent_40%)] px-6 py-12 text-center text-white shadow-2xl shadow-brand-900/25 sm:px-12 sm:py-16">
           <h2 className="relative text-3xl font-bold tracking-tight [text-wrap:balance] sm:text-4xl">{titre}</h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-base leading-relaxed text-brand-50 sm:text-lg">{texte}</p>
+          <p className="relative mx-auto mt-4 max-w-xl text-base leading-relaxed text-brand-100 sm:text-lg">{texte}</p>
           <Link
             href={href}
-            className="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-base font-bold text-brand-800 shadow-lg shadow-brand-900/30 transition hover:-translate-y-0.5 hover:bg-brand-50"
+            className="relative mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-accent-600 px-8 py-4 text-base font-bold text-white shadow-[0_0_0_6px_rgba(255,79,163,0.2)] transition hover:-translate-y-0.5 hover:bg-accent-700"
           >
             {cta} <Ico name="arrow" className="h-5 w-5" />
           </Link>
-          <ul className="relative mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-brand-50">
+          <ul className="relative mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-brand-100">
             {["100 % gratuit", "Sans engagement", "Réponse sous 24h"].map((t) => (
               <li key={t} className="inline-flex items-center gap-1.5">
-                <Ico name="check" className="h-4 w-4 text-brand-200" />
+                <Ico name="check" className="h-4 w-4 text-menthe-400" />
                 {t}
               </li>
             ))}

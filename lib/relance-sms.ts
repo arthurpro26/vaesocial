@@ -371,7 +371,7 @@ export function confirmationContenu(lead: ConfirmationLead): ConfirmationContenu
       {
         titre: "Une visio gratuite, avant toute inscription",
         texte:
-          "Si votre profil correspond, vous échangez 1 h en visio avec une accompagnatrice. Elle regarde votre expérience bloc par bloc et vous dit honnêtement si elle suffit pour le diplôme.",
+          "Si votre profil correspond, vous échangez 40 minutes à 1 heure en visio avec une accompagnatrice. Elle regarde votre expérience bloc par bloc et vous dit honnêtement si elle suffit pour le diplôme.",
       },
       {
         titre: "On monte votre dossier ensemble",

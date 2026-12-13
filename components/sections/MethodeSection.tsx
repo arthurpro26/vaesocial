@@ -29,7 +29,7 @@ export default function MethodeSection() {
         <div className="relative mt-8 sm:mt-12">
           <div
             aria-hidden
-            className="absolute left-[10%] right-[10%] top-[2.1rem] hidden h-0.5 bg-gradient-to-r from-brand-200 via-brand-400 to-brand-200 lg:block"
+            className="absolute left-[10%] right-[10%] top-[2.1rem] hidden h-0.5 bg-gradient-to-r from-brand-200 via-accent-400 to-brand-200 lg:block"
           />
           {/* 18/11/2026, téléphone d'abord (Arthur : page trop longue, penser au mobile) :
               sur téléphone chaque étape est une ligne compacte (icône à gauche, titre et
@@ -43,7 +43,7 @@ export default function MethodeSection() {
                   key={e.titre}
                   className={
                     fort
-                      ? "relative flex gap-3.5 rounded-2xl bg-brand-600 p-4 text-white shadow-sm shadow-brand-900/20 sm:block sm:rounded-3xl sm:p-6 lg:-mt-2"
+                      ? "relative flex gap-3.5 rounded-2xl bg-brand-900 p-4 text-white shadow-sm shadow-brand-900/20 sm:block sm:rounded-3xl sm:p-6 lg:-mt-2"
                       : "relative flex gap-3.5 rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-900/5 sm:block sm:rounded-3xl sm:p-6"
                   }
                 >
@@ -51,13 +51,13 @@ export default function MethodeSection() {
                     <span
                       className={
                         fort
-                          ? "flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-700 ring-4 ring-brand-600"
+                          ? "flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-900 ring-4 ring-accent-600"
                           : "flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-600 shadow-sm ring-4 ring-brand-50"
                       }
                     >
                       <BrandIcon name={ETAPE_ICONS[i % ETAPE_ICONS.length]} className="h-5 w-5" />
                     </span>
-                    <span className={fort ? "hidden text-3xl font-bold text-white/30 sm:block" : "hidden text-3xl font-bold text-brand-200 sm:block"}>
+                    <span className={fort ? "hidden font-display text-3xl font-semibold text-menthe-400 sm:block" : "hidden font-display text-3xl font-semibold text-accent-500/70 sm:block"}>
                       0{i + 1}
                     </span>
                   </div>

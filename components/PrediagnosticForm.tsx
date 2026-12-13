@@ -881,7 +881,7 @@ export default function PrediagnosticForm({
   return (
     <div className="mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-2xl shadow-brand-900/15">
       {/* En-tête dégradé avec titre constant + barre de progression */}
-      <div className="bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500 px-4 pb-2.5 pt-3.5 text-white sm:px-7 sm:pb-4 sm:pt-5">
+      <div className="bg-brand-900 bg-[radial-gradient(circle_at_90%_0%,rgba(255,79,163,0.35),transparent_55%)] px-4 pb-2.5 pt-3.5 text-white sm:px-7 sm:pb-4 sm:pt-5">
         <p className="text-[11px] font-medium text-brand-50/90 sm:text-xs">{steps[step].eyebrow}</p>
         <h2 className="mt-0.5 text-base font-bold sm:mt-1 sm:text-xl">Testez votre éligibilité à la VAE</h2>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/25 sm:mt-3">

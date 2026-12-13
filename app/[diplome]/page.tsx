@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { DIPLOMES, type DiplomeSlug } from "@/lib/site-data";
 import DiplomePageView from "@/components/DiplomePageView";
 import { DIPLOMES_DATA } from "@/lib/diplomes-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGE } from "@/lib/site-config";
 
 // Page diplôme dédiée (/dees, /deaes, /deeje, /deme, /auxiliaire-puericulture,
 // /assistant-service-social, /caferuis) — pilotée par lib/diplomes-data.ts. Une
@@ -54,6 +54,7 @@ export async function generateMetadata({
     // du layout parent (pas de fusion profonde). On reprend donc aussi
     // type/locale/siteName et card pour ne pas les perdre.
     openGraph: {
+      images: [OG_IMAGE],
       type: "website",
       locale: "fr_FR",
       siteName: siteConfig.name,
@@ -62,6 +63,7 @@ export async function generateMetadata({
       url: `/${d.slug}`,
     },
     twitter: {
+      images: [OG_IMAGE],
       card: "summary_large_image",
       title: d.metaTitle,
       description: d.metaDescription,

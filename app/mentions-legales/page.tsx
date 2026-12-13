@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata: Metadata = {
   title: "Mentions légales",
   description:
-    "Mentions légales de VAESocial : éditeur du site, hébergement, propriété intellectuelle et contact, pour l'accompagnement à la VAE dans le secteur social et médico-social.",
+    "Mentions légales de VAESocial : éditeur du site (YL KADIMA), hébergement, propriété intellectuelle et contact pour l'accompagnement à la VAE.",
   alternates: { canonical: "/mentions-legales" },
 };
 

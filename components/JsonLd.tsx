@@ -14,11 +14,28 @@ export default function OrganizationJsonLd() {
     logo: `${siteConfig.url}/logo-square-1200.png`,
   };
 
+  // 13/12/2026 : WebSite (nom du site dans les résultats Google) + raison sociale.
+  const site = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    inLanguage: "fr-FR",
+    publisher: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      // eslint-disable-next-line react/no-danger
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...data, legalName: "YL KADIMA" }) }}
+      />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(site) }}
+      />
+    </>
   );
 }

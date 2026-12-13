@@ -4,7 +4,6 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import Container from "./Container";
 import Logo from "./Logo";
-import Trico from "./Trico";
 import { siteConfig } from "@/lib/site-config";
 import { DIPLOMES } from "@/lib/site-data";
 import { useFormProgress } from "@/lib/form-progress-context";
@@ -23,8 +22,7 @@ export default function Header() {
     <>
       {/* Filet tricolore + bandeau d'identité (écran large) : ils défilent avec la page, seul l'en-tête reste collé. */}
       <div className="relative z-50">
-      <Trico band className="h-1.5 w-full" />
-      <div className="hidden bg-brand-900 text-[0.8rem] text-brand-100 md:block">
+      <div className="hidden bg-[#140b30] text-[0.8rem] text-brand-200 md:block">
         <Container className="flex h-9 items-center justify-between">
           <span className="font-medium tracking-wide">Accompagnement à la VAE · Social, médico-social et santé</span>
           <span className="flex items-center gap-5">
@@ -35,18 +33,18 @@ export default function Header() {
         </Container>
       </div>
       </div>
-    <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-brand-900/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-3">
         <Link href="/" className="inline-flex shrink-0 items-center py-2">
-          <Logo id="header" />
+          <Logo id="header" variant="light" />
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 md:flex lg:gap-8">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-brand-100 md:flex lg:gap-8">
           {/* Menu "Diplômes" : survol/focus révèle un lien direct vers chacune des
               pages dédiées, en plus du lien vers la section d'ensemble de la home.
               Hauteur plafonnée (19/11/2026, 9 diplômes) : sur un petit écran d'ordinateur,
               la liste défile au lieu de sortir de la fenêtre. */}
           <div className="group relative">
-            <Link href="/#diplomes" className="flex items-center gap-1 hover:text-brand-700">
+            <Link href="/#diplomes" className="flex items-center gap-1 hover:text-white">
               Diplômes
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
                 <path
@@ -75,19 +73,19 @@ export default function Header() {
               que sur la home et les pages diplôme. Sans le "/", un clic depuis
               /prediagnostic, /mentions-legales, /cgv ou /confidentialite ne
               faisait rien (l'ancre n'existe pas sur la page courante). */}
-          <Link href="/#methode" className="hover:text-brand-700">
+          <Link href="/#methode" className="hover:text-white">
             Notre méthode
           </Link>
-          <Link href="/#financement" className="hover:text-brand-700">
+          <Link href="/#financement" className="hover:text-white">
             Financement
           </Link>
-          <Link href="#faq" className="hidden hover:text-brand-700 lg:inline">
+          <Link href="#faq" className="hidden hover:text-white lg:inline">
             FAQ
           </Link>
-          <Link href="/qui-sommes-nous" className="hover:text-brand-700">
+          <Link href="/qui-sommes-nous" className="hover:text-white">
             Qui sommes-nous
           </Link>
-          <Link href="/blog" className="hidden hover:text-brand-700 lg:inline">
+          <Link href="/blog" className="hidden hover:text-white lg:inline">
             Blog
           </Link>
         </nav>
@@ -96,12 +94,12 @@ export default function Header() {
           aria-hidden={isFormActive}
           tabIndex={isFormActive ? -1 : undefined}
           className={clsx(
-            "shrink-0 whitespace-nowrap rounded-full bg-accent-600 px-3.5 py-3 text-sm font-bold text-white shadow-md shadow-accent-600/25 transition duration-300 hover:-translate-y-0.5 hover:bg-accent-700 hover:shadow-lg hover:shadow-accent-600/30 sm:px-5 sm:py-2.5",
+            "shrink-0 whitespace-nowrap rounded-full bg-accent-600 px-3.5 py-3 text-sm font-bold text-white shadow-[0_0_0_4px_rgba(255,79,163,0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-accent-700 hover:shadow-lg hover:shadow-accent-600/30 sm:px-5 sm:py-2.5",
             isFormActive ? "invisible opacity-0" : "visible opacity-100"
           )}
         >
           <span className="sm:hidden">Éligibilité</span>
-          <span className="hidden sm:inline">Savoir si je suis éligible</span>
+          <span className="hidden sm:inline">Tester mon éligibilité</span>
         </Link>
       </Container>
     </header>

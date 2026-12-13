@@ -16,6 +16,7 @@ import TemoignagesSection from "@/components/sections/TemoignagesSection";
 import CtaFinalSection from "@/components/sections/CtaFinalSection";
 import { Chip, Ico, TINTS } from "@/components/Kit";
 import { COMPETENCES, DIPLOMES, REASSURANCES } from "@/lib/site-data";
+import { DIPLOMES_DATA } from "@/lib/diplomes-data";
 
 // Page d'accueil — landing page principale de VAESocial.
 // Structure pensée pour le SEO, le trafic Google Ads et la conversion mobile.
@@ -24,8 +25,7 @@ import { COMPETENCES, DIPLOMES, REASSURANCES } from "@/lib/site-data";
 // parcours »), sans promettre de verdict : le formulaire déclenche un rappel, il ne rend aucun
 // verdict d'éligibilité. Voir l'historique du titre (refonte du 20/09/2026) dans le dépôt.
 //
-// Design « institutionnel » du 13/10/2026 : fond clair, cartes à pastilles, bandeau de confiance
-// bleu marine, filet tricolore discret (voir app/globals.css pour l'exception, et components/Trico.tsx).
+// Design : thème 3 « Énergie » du 13/12/2026 (prune, rose, menthe ; voir app/globals.css et le haut de page).
 //
 // Les sections Méthode / Financement / Témoignages / Appel final / Bandeau de confiance sont partagées
 // avec les pages diplôme dédiées (voir components/sections/) pour ne jamais dupliquer une donnée réelle.
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     absolute: "VAE secteur social : DEES, DEAES, DEEJE, DEME | VAESocial",
   },
   description:
-    `VAE secteur social : ${LISTE_SIGLES}. 100% à distance, financement CPF possible. Vérifiez gratuitement votre éligibilité.`,
+    `VAE secteur social et santé : ${SIGLES.slice(0, 4).join(", ")} et plus. 100 % à distance, financement CPF possible. Vérifiez gratuitement votre éligibilité.`,
   alternates: { canonical: "/" },
 };
 
@@ -79,9 +79,9 @@ const AU_PROGRAMME = [
 
 // Les 3 profils (textes inchangés). Les pastilles sont extraites de ces textes : n'y ajouter aucun mot qui n'y figure pas.
 const PERSONAS = [
-  { icon: "building" as const, titre: "Vous travaillez dans une structure médico-sociale", texte: "IME, ITEP, MECS, foyer, EHPAD... votre expérience peut déjà être reconnue pour obtenir un diplôme d'État.", chips: ["IME", "ITEP", "MECS", "Foyer", "EHPAD"] },
-  { icon: "users" as const, titre: "Vous accompagnez à domicile", texte: "AES, TISF, auxiliaire de vie... vos années d'expérience peuvent être valorisées grâce à la VAE.", chips: ["AES", "TISF", "Auxiliaire de vie"] },
-  { icon: "diploma" as const, titre: "Vous exercez sans diplôme d'État", texte: "Même sans diplôme, votre expérience professionnelle peut ouvrir droit à une validation.", chips: ["Sans diplôme", "Expérience professionnelle"] },
+  { photo: "profil-structure", photoAlt: "Une professionnelle échange avec deux résidentes dans une salle commune", icon: "building" as const, titre: "Vous travaillez dans une structure médico-sociale", texte: "IME, ITEP, MECS, foyer, EHPAD... votre expérience peut déjà être reconnue pour obtenir un diplôme d'État.", chips: ["IME", "ITEP", "MECS", "Foyer", "EHPAD"] },
+  { photo: "profil-domicile", photoAlt: "Une accompagnante aide une dame âgée à se lever de son fauteuil", icon: "users" as const, titre: "Vous accompagnez à domicile", texte: "AES, TISF, auxiliaire de vie... vos années d'expérience peuvent être valorisées grâce à la VAE.", chips: ["AES", "TISF", "Auxiliaire de vie"] },
+  { photo: "profil-sansdiplome", photoAlt: "Une jeune professionnelle souriante", icon: "diploma" as const, titre: "Vous exercez sans diplôme d'État", texte: "Même sans diplôme, votre expérience professionnelle peut ouvrir droit à une validation.", chips: ["Sans diplôme", "Expérience professionnelle"] },
 ];
 
 const FAQ_ITEMS: FaqItem[] = [
@@ -98,7 +98,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Combien de temps dure un parcours VAE ?",
     reponse:
-      "En moyenne, comptez entre 6 et 12 mois entre le dépôt de candidature et le passage devant le jury : environ 2 mois pour la décision de recevabilité, puis plusieurs mois pour la rédaction du dossier de validation, qui dépendent surtout de votre disponibilité. Un accompagnement structuré permet généralement de tenir cette fourchette sans à-coups.",
+      "En moyenne, comptez entre 6 et 8 mois entre le dépôt de candidature et le passage devant le jury : environ 2 mois pour la décision de recevabilité, puis plusieurs mois pour la rédaction du dossier de validation, qui dépendent surtout de votre disponibilité. Un accompagnement structuré permet généralement de tenir cette fourchette sans à-coups.",
   },
   {
     question: "Comment utiliser mon CPF pour financer la VAE ?",
@@ -131,62 +131,101 @@ export default function HomePage() {
   return (
     <>
       {/* HERO */}
-      {/* 23/11/2026 : haut de page sobre (fond blanc, sans halo ni trame), comme les pages diplôme. */}
-      <section className="relative overflow-x-clip border-b border-brand-900/10 bg-white pb-10 pt-6 sm:pb-16 sm:pt-12">
+      {/* 13/12/2026 — Thème 3 « Énergie » (choix d'Arthur, inspiré d'Octopus Energy) : fond prune,
+          mots clés rose vif, chiffres menthe, vraie photo dans un cadre menthe, formulaire en carte
+          blanche qui flotte. Textes, formulaire et suivi : inchangés. */}
+      <section className="relative overflow-x-clip bg-brand-900 bg-[radial-gradient(circle_at_88%_12%,rgba(255,79,163,0.26),transparent_34%),radial-gradient(circle_at_6%_96%,rgba(110,240,224,0.14),transparent_36%)] pb-12 pt-7 text-white sm:pb-20 sm:pt-12">
         <Container className="relative px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-x-14 lg:gap-y-8">
+          <div className="grid gap-7 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-x-14 lg:gap-y-8">
             <div>
-              <h1 className="text-[clamp(1.9rem,7.4vw,3.2rem)] font-bold leading-[1.08] tracking-[-0.03em] text-brand-900">
-                Commençons par regarder <span className="mot-cle text-brand-500">votre parcours</span> et le diplôme qui lui correspond.
+              <p className="flex items-center gap-2 text-sm font-semibold text-menthe-400 sm:text-base"><span aria-hidden className="h-2 w-2 rounded-full bg-menthe-400" />Social, médico-social et santé</p>
+              <h1 className="mt-3 text-[clamp(2.1rem,8.6vw,3.15rem)] font-semibold leading-[1.05] text-white sm:mt-4">
+                Commençons par regarder <span className="mot-cle text-accent-500">votre parcours</span> et le diplôme qui lui correspond.
               </h1>
-              <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-slate-700 sm:mt-6 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-100 sm:mt-6 sm:text-lg">
                 Trois minutes de questions, puis un expert du secteur social vous rappelle : la VAE, les livrets, le financement, et ce qui est possible dans votre situation.
               </p>
-              <p className="mt-6 text-sm font-semibold text-brand-900">Que vous visiez :</p>
+              <Link href="#prediagnostic-form" className="mt-6 flex items-center justify-center gap-2 rounded-full bg-accent-600 px-6 py-4 text-base font-bold text-white shadow-[0_0_0_6px_rgba(255,79,163,0.2)] transition hover:bg-accent-700 lg:hidden">
+                Tester mon éligibilité en 3 min <Ico name="arrow" className="h-5 w-5" />
+              </Link>
+              <StatsRow dark className="mt-7 sm:mt-8" />
+              <div className="hidden lg:block">
+              <p className="mt-7 text-sm font-semibold text-white">Que vous visiez :</p>
               <ul className="mt-2.5 flex flex-wrap gap-2">
-                {DIPLOMES.map((d, i) => (
+                {DIPLOMES.map((d) => (
                   <li key={d.sigle}>
-                    <Link href={`/${d.slug}`} className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-sm font-bold ring-1 ring-brand-900/10 transition hover:-translate-y-0.5 ${i % 2 === 0 ? "bg-white text-brand-700" : "bg-brand-50 text-brand-800"}`}>{d.sigle}</Link>
+                    <Link href={`/${d.slug}`} className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-bold text-white ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-white/20">{d.sigle}</Link>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600">On vous guide à chaque étape, sans reprendre une formation complète, et sans aucun engagement de votre part avant d&apos;avoir la réponse.</p>
-              <StatsRow className="mt-6 sm:mt-7" />
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-200">On vous guide à chaque étape, sans reprendre une formation complète, et sans aucun engagement de votre part avant d&apos;avoir la réponse.</p>
               <LogoCards className="mt-6 justify-center sm:mt-7 sm:justify-start" />
+            <div className="mt-8 rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/10 sm:p-6">
+              <p className="font-display text-lg font-semibold text-white">Ensuite : votre visio · 40 min à 1 h</p>
+              <ul className="mt-4 space-y-3">
+                {AU_PROGRAMME.map((t) => (
+                  <li key={t} className="flex items-start gap-3 text-[0.95rem] font-medium leading-snug text-brand-50">
+                    <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-menthe-400/15 text-menthe-400"><Ico name="check" className="h-3.5 w-3.5" /></span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 rounded-2xl bg-white/[0.07] px-4 py-2.5 text-center text-sm text-brand-100"><span className="font-semibold text-white">Gratuite</span> · aucune inscription sans cet échange</p>
+            </div>
+              </div>
+
             </div>
 
             <div id="prediagnostic-form" className="scroll-mt-24 lg:row-span-2">
-              <div className="relative">
-                <div className="form-lisible rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-brand-900/15 sm:p-2">
+              {/* Vraie photo (Unsplash, Age Cymru) dans un cadre menthe légèrement penché ; la carte du formulaire la chevauche. */}
+              <div className="relative mx-1 rotate-[1.5deg] overflow-hidden rounded-3xl border-4 border-menthe-400 sm:mx-6">
+                <img
+                  src="/photos/visio-soignante-1000.webp"
+                  srcSet="/photos/visio-soignante-640.webp 640w, /photos/visio-soignante-1000.webp 1000w"
+                  sizes="(min-width: 1024px) 520px, 100vw"
+                  width={1000}
+                  height={450}
+                  alt="Une soignante souriante penchée vers une résidente"
+                  className="block aspect-[20/9] w-full object-cover object-[50%_30%]"
+                  fetchPriority="high"
+                />
+                <span className="absolute bottom-1 right-3 text-[10px] text-white/85">Photo : Age Cymru / Unsplash</span>
+              </div>
+              <div className="relative -mt-10 sm:-mt-14">
+                <div className="form-lisible rounded-3xl bg-white p-1.5 text-slate-800 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.6)] sm:p-2">
                   <PrediagnosticForm />
                 </div>
               </div>
-              <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-slate-600 sm:mt-4">
-                <BrandIcon name="lock" className="h-3.5 w-3.5 shrink-0 text-brand-600" />
+              <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-brand-200 sm:mt-4">
+                <BrandIcon name="lock" className="h-3.5 w-3.5 shrink-0 text-menthe-400" />
                 Vos informations restent confidentielles, jamais revendues à des tiers.
               </p>
             </div>
 
-            <div>
-              <div className="overflow-hidden rounded-xl bg-white ring-1 ring-brand-900/10">
-                <div className="flex items-center gap-1.5 border-b border-brand-900/10 bg-brand-50 px-4 py-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-brand-200" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-brand-200" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-brand-200" />
-                  <span className="ml-3 text-xs font-semibold text-brand-700">Ensuite : votre visio · 40 minutes</span>
-                </div>
-                <div className="p-5 sm:p-6">
-                  <ul className="space-y-3">
-                    {AU_PROGRAMME.map((t) => (
-                      <li key={t} className="flex items-start gap-3 text-[0.95rem] font-medium leading-snug text-brand-900">
-                        <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-brand-100 text-brand-600"><Ico name="check" className="h-3.5 w-3.5" /></span>
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-5 rounded-xl bg-brand-50 px-4 py-2.5 text-center text-sm text-brand-800"><span className="font-semibold">Gratuite</span> · aucune inscription sans cet échange</p>
-                </div>
-              </div>
+            {/* Téléphone : pastilles, logos et visio APRÈS le formulaire (règle : rien de lourd entre l'intro et le formulaire). */}
+            <div className="lg:hidden">
+              <p className="text-sm font-semibold text-white">Que vous visiez :</p>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
+                {DIPLOMES.map((d) => (
+                  <li key={d.sigle}>
+                    <Link href={`/${d.slug}`} className="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-bold text-white ring-1 ring-white/15 transition hover:-translate-y-0.5 hover:bg-white/20">{d.sigle}</Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-200">On vous guide à chaque étape, sans reprendre une formation complète, et sans aucun engagement de votre part avant d&apos;avoir la réponse.</p>
+              <LogoCards className="mt-6 justify-center sm:mt-7 sm:justify-start" />
+            <div className="mt-7 rounded-3xl bg-white/[0.06] p-5 ring-1 ring-white/10 sm:p-6">
+              <p className="font-display text-lg font-semibold text-white">Ensuite : votre visio · 40 min à 1 h</p>
+              <ul className="mt-4 space-y-3">
+                {AU_PROGRAMME.map((t) => (
+                  <li key={t} className="flex items-start gap-3 text-[0.95rem] font-medium leading-snug text-brand-50">
+                    <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-menthe-400/15 text-menthe-400"><Ico name="check" className="h-3.5 w-3.5" /></span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 rounded-2xl bg-white/[0.07] px-4 py-2.5 text-center text-sm text-brand-100"><span className="font-semibold text-white">Gratuite</span> · aucune inscription sans cet échange</p>
+            </div>
             </div>
           </div>
         </Container>
@@ -206,14 +245,23 @@ export default function HomePage() {
             {PERSONAS.map((p, i) => {
               const t = TINTS[i];
               return (
-                <div key={p.titre} className="group relative overflow-hidden rounded-3xl bg-white p-6 shadow-sm ring-1 ring-brand-900/10 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${t.tile}`}><BrandIcon name={p.icon} className="h-6 w-6" /></span>
-                    <span className="text-4xl font-bold text-brand-100">0{i + 1}</span>
-                  </div>
-                  <h3 className="mt-5 text-lg font-bold leading-snug text-brand-900">{p.titre}</h3>
+                <div key={p.titre} className="group relative overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-brand-900/10 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10">
+                  {/* 13/12/2026 : vraie photo (Unsplash : Age Cymru, Brooke Cagle) à la place de l'icône pâle et du grand numéro gris. */}
+                  <img
+                    src={`/photos/${p.photo}-800.webp`}
+                    srcSet={`/photos/${p.photo}-480.webp 480w, /photos/${p.photo}-800.webp 800w`}
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    width={800}
+                    height={450}
+                    alt={p.photoAlt}
+                    className="block aspect-[16/9] w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="p-6 sm:p-7">
+                  <h3 className=" text-lg font-bold leading-snug text-brand-900">{p.titre}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-700">{p.texte}</p>
                   <div className="mt-5 flex flex-wrap gap-1.5">{p.chips.map((c) => (<Chip key={c} className={t.chip}>{c}</Chip>))}</div>
+                  </div>
                 </div>
               );
             })}
@@ -250,8 +298,24 @@ export default function HomePage() {
           <div className="relative mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {DIPLOMES.map((d, i) => {
               const t = TINTS[i % 4];
+              // 13/12/2026 : vraie photo du métier (Unsplash) en tête de carte.
+              const photo = DIPLOMES_DATA[d.slug]?.photoMetier;
               return (
                 <Link key={d.sigle} href={`/${d.slug}`} className="group relative flex flex-col overflow-hidden rounded-3xl bg-white p-5 shadow-sm ring-1 ring-brand-900/10 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-900/10 sm:p-6">
+                  {photo && (
+                    <div className="-mx-5 -mt-5 mb-4 overflow-hidden sm:-mx-6 sm:-mt-6 sm:mb-5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={`${photo.base}-640.webp`}
+                        width={640}
+                        height={480}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-28 w-full object-cover transition duration-500 group-hover:scale-[1.03] sm:h-36"
+                      />
+                    </div>
+                  )}
                   <div className="flex items-center gap-3">
                     <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-2xl ${t.tile}`}><BrandIcon name="diploma" className="h-5 w-5" /></span>
                     <div className="min-w-0">
@@ -264,7 +328,7 @@ export default function HomePage() {
                 </Link>
               );
             })}
-            <Link href="#prediagnostic-form" className={`relative flex flex-col justify-between overflow-hidden rounded-3xl bg-brand-600 p-5 text-white shadow-xl shadow-brand-900/20 sm:p-6 ${CARTE_HESITATION_SEULE ? "lg:col-span-3 lg:flex-row lg:items-center lg:gap-10 lg:px-8" : ""}`}>
+            <Link href="#prediagnostic-form" className={`relative flex flex-col justify-between overflow-hidden rounded-3xl bg-brand-900 bg-[radial-gradient(circle_at_95%_10%,rgba(255,79,163,0.3),transparent_45%)] p-5 text-white shadow-xl shadow-brand-900/20 sm:p-6 ${CARTE_HESITATION_SEULE ? "lg:col-span-3 lg:flex-row lg:items-center lg:gap-10 lg:px-8" : ""}`}>
               <div className="relative">
                 <p className="text-lg font-bold leading-snug [text-wrap:balance]">Vous hésitez entre deux diplômes ?</p>
                 <p className="mt-2 text-sm leading-relaxed text-brand-50">Le premier échange sert aussi à ça : repérer celui qui correspond à votre expérience.</p>
@@ -296,7 +360,7 @@ export default function HomePage() {
 
       <CtaFinalSection />
 
-      <StickyCta href="#prediagnostic-form" label="Mon prédiagnostic gratuit" hideWhenVisible={["#prediagnostic-form", "#cta-final", "footer"]} />
+      <StickyCta href="#prediagnostic-form" label="Tester mon éligibilité" hideWhenVisible={["#prediagnostic-form", "#cta-final", "footer"]} />
     </>
   );
 }

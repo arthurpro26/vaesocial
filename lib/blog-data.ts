@@ -507,7 +507,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "C'est la deuxième question que tout le monde pose, juste après « est-ce que mon expérience suffit ». La réponse n'est pas un chiffre unique — c'est un calendrier en plusieurs étapes.",
     category: "Méthode",
     datePublished: "2026-08-28",
-    dateModified: "2026-10-12",
+    dateModified: "2026-12-13",
     readingTime: "5 min",
     verifiedOn: "2026-10-12",
     sources: [
@@ -558,11 +558,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         type: "h2",
-        text: "Au global : comptez en moyenne 6 à 12 mois",
+        text: "Au global : comptez en moyenne 6 à 8 mois",
       },
       {
         type: "p",
-        text: "En pratique, pour les candidats du secteur social et médico-social que nous accompagnons, un parcours VAE complet — du diagnostic initial jusqu'au passage devant le jury — dure en moyenne entre 6 et 12 mois. C'est nettement plus rapide qu'une formation initiale classique, puisque vous ne suivez pas d'enseignements déjà couverts par votre expérience : vous rédigez et présentez un dossier qui valorise ce que vous savez déjà faire.",
+        text: "En pratique, pour les candidats du secteur social et médico-social que nous accompagnons, un parcours VAE complet — du diagnostic initial jusqu'au passage devant le jury — dure en moyenne entre 6 et 8 mois. C'est nettement plus rapide qu'une formation initiale classique, puisque vous ne suivez pas d'enseignements déjà couverts par votre expérience : vous rédigez et présentez un dossier qui valorise ce que vous savez déjà faire.",
       },
       {
         type: "h2",

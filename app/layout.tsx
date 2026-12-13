@@ -1,19 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import OrganizationJsonLd from "@/components/JsonLd";
 import { GoogleTagManagerScript, GoogleTagManagerNoScript } from "@/components/GoogleTagManager";
 import { GoogleAdsTag } from "@/components/GoogleAdsTag";
 import { AttributionCapture } from "@/components/AttributionCapture";
+import CookieBanner from "@/components/consent/CookieBanner";
+import { CONSENT_DEFAULT_SCRIPT } from "@/components/consent/consent-config";
 import { FormProgressProvider } from "@/lib/form-progress-context";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, OG_IMAGE } from "@/lib/site-config";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-// Police dédiée au logo uniquement (géométrique, plus de caractère qu'Inter en
-// gras) — le reste du site continue d'utiliser Inter pour rester cohérent et léger.
-const outfit = Outfit({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-logo" });
+// 13/12/2026 — Thème 3 « Énergie » (choix d'Arthur, claude/refonte-concurrence-et-7-themes-13-decembre.md).
+// Polices hébergées sur le site (fichiers dans app/fonts, licence SIL OFL) : plus d'appel à Google Fonts.
+// Figtree pour le texte, Fredoka (arrondie) pour les titres, Outfit pour le logo (inchangée).
+const figtree = localFont({
+  src: [
+    { path: "./fonts/figtree-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/figtree-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/figtree-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/figtree-latin-700-normal.woff2", weight: "700" },
+    { path: "./fonts/figtree-latin-800-normal.woff2", weight: "800" },
+  ],
+  variable: "--font-sans",
+  display: "swap",
+});
+const fredoka = localFont({
+  src: [
+    { path: "./fonts/fredoka-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/fredoka-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/fredoka-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/fredoka-latin-700-normal.woff2", weight: "700" },
+  ],
+  variable: "--font-display",
+  display: "swap",
+});
+const outfit = localFont({
+  src: [
+    { path: "./fonts/outfit-latin-700-normal.woff2", weight: "700" },
+    { path: "./fonts/outfit-latin-800-normal.woff2", weight: "800" },
+  ],
+  variable: "--font-logo",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -23,6 +53,7 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   openGraph: {
+    images: [OG_IMAGE],
     type: "website",
     locale: "fr_FR",
     url: siteConfig.url,
@@ -31,6 +62,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
   },
   twitter: {
+    images: [OG_IMAGE],
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
@@ -54,8 +86,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${outfit.variable}`}>
+    <html lang="fr" className={`${figtree.variable} ${fredoka.variable} ${outfit.variable}`}>
       <head>
+        {/* Consentement cookies (13/12/2026) : tout refusé par défaut, AVANT toute
+            balise Google. Voir components/consent/. */}
+        <script id="consent-default" dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
         <OrganizationJsonLd />
         <GoogleTagManagerScript />
         <GoogleAdsTag />
@@ -79,6 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main-content">{children}</main>
           <Footer />
         </FormProgressProvider>
+        <CookieBanner />
       </body>
     </html>
   );

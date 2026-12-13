@@ -31,12 +31,12 @@ import { RESULTATS } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Qui sommes-nous ? Une équipe issue du social",
   description:
-    "VAESocial accompagne les professionnels du social vers leur diplôme par la VAE. Une équipe issue du secteur, un échange de 40 minutes avant toute inscription.",
+    "VAESocial accompagne les professionnels du social vers leur diplôme par la VAE. Une équipe issue du secteur, un échange de 40 minutes à 1 heure avant toute inscription.",
   alternates: { canonical: "/qui-sommes-nous" },
 };
 
 const CTA_HREF = "/prediagnostic";
-const CTA_LABEL = "Demander mon prédiagnostic gratuit";
+const CTA_LABEL = "Tester mon éligibilité"; // 13/12/2026 : libellé unique sur tout le site
 // Éléments qui font disparaître le bouton collant mobile (voir StickyCta).
 const STICKY_HIDE = ["#cta-final", "footer"];
 
@@ -48,7 +48,7 @@ const CHIFFRES = [
   },
   {
     icon: "screen" as const,
-    valeur: "40 min",
+    valeur: "40 à 60 min",
     texte: "de visio avec un·e accompagnateur·rice, avant toute inscription.",
   },
   {
@@ -73,7 +73,7 @@ const PARCOURS = [
     texte: "Un expert du secteur social vous rappelle et répond à vos premières questions.",
   },
   {
-    titre: "40 minutes en visio",
+    titre: "40 minutes à 1 heure en visio",
     texte:
       "Avec un·e accompagnateur·rice : on regarde votre expérience et on repère le diplôme qui lui correspond.",
   },
@@ -127,7 +127,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Y a-t-il un échange avant de s'inscrire ?",
     reponse:
-      "Oui, toujours. Nous n'inscrivons personne à un accompagnement sans un échange préalable en visio de 40 minutes avec un·e accompagnateur·rice. Il sert à vérifier deux choses : que la VAE est pertinente dans votre situation, et que vous vous sentez à l'aise avec la démarche.",
+      "Oui, toujours. Nous n'inscrivons personne à un accompagnement sans un échange préalable en visio de 40 minutes à 1 heure avec un·e accompagnateur·rice. Il sert à vérifier deux choses : que la VAE est pertinente dans votre situation, et que vous vous sentez à l'aise avec la démarche.",
   },
   {
     question: "Écrivez-vous le dossier à ma place ?",
@@ -166,20 +166,21 @@ export default function QuiSommesNousPage() {
 
       {/* HERO */}
       {/* 23/11/2026 : haut de page sobre (fond blanc, sans halo ni trame), comme le reste du site. */}
-      <section className="relative overflow-x-clip border-b border-brand-900/10 bg-white pb-12 pt-8 sm:pb-16 sm:pt-12">
+      {/* 13/12/2026 — Thème 3 : haut de page prune, comme l'accueil et les pages diplôme. */}
+      <section className="relative overflow-x-clip bg-brand-900 bg-[radial-gradient(circle_at_88%_12%,rgba(255,79,163,0.24),transparent_34%),radial-gradient(circle_at_6%_96%,rgba(110,240,224,0.13),transparent_36%)] pb-12 pt-8 text-white sm:pb-16 sm:pt-12">
         <Container className="relative">
           <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div>
-              <Eyebrow left>Qui sommes-nous ?</Eyebrow>
-              <h1 className="mt-5 text-[clamp(2rem,7.6vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.03em] text-brand-900">
-                Une équipe issue du social, au service des <span className="text-brand-500 underline decoration-accent-500/70 decoration-[3px] underline-offset-[7px]">professionnels du social</span>
+              <p className="flex items-center gap-2 text-sm font-semibold text-menthe-400 sm:text-base"><span aria-hidden className="h-2 w-2 rounded-full bg-menthe-400" />Qui sommes-nous ?</p>
+              <h1 className="mt-4 text-[clamp(2rem,7.6vw,3.3rem)] font-semibold leading-[1.06] text-white">
+                Une équipe issue du social, au service des <span className="text-accent-500">professionnels du social</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-slate-700 sm:mt-6 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-100 sm:mt-6 sm:text-lg">
                 VAESocial accompagne les professionnels du secteur social et médico-social qui souhaitent obtenir leur diplôme d&apos;État par la Validation des Acquis de l&apos;Expérience (VAE).
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
-                <Link href={CTA_HREF} className="inline-flex items-center justify-center rounded-full bg-accent-600 px-7 py-4 text-base font-bold text-white shadow-lg shadow-accent-600/25 transition hover:-translate-y-0.5 hover:bg-accent-700 sm:text-sm">{CTA_LABEL}</Link>
-                <Link href="/#diplomes" className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-brand-700 ring-1 ring-brand-900/15 transition hover:bg-brand-50">Voir les diplômes</Link>
+                <Link href={CTA_HREF} className="inline-flex items-center justify-center rounded-full bg-accent-600 px-7 py-4 text-base font-bold text-white shadow-[0_0_0_6px_rgba(255,79,163,0.2)] transition hover:-translate-y-0.5 hover:bg-accent-700 sm:text-sm">{CTA_LABEL}</Link>
+                <Link href="/#diplomes" className="inline-flex items-center justify-center rounded-full bg-white/10 px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/20">Voir les diplômes</Link>
               </div>
             </div>
             <dl className="grid grid-cols-2 gap-3 sm:gap-4">
@@ -327,7 +328,7 @@ export default function QuiSommesNousPage() {
         cta={CTA_LABEL}
       />
 
-      <StickyCta href={CTA_HREF} label="Mon prédiagnostic gratuit" hideWhenVisible={STICKY_HIDE} />
+      <StickyCta href={CTA_HREF} label="Tester mon éligibilité" hideWhenVisible={STICKY_HIDE} />
     </>
   );
 }

@@ -31,7 +31,7 @@ export type DiplomeData = {
   // Photo d'illustration du métier, affichée dans « Où exercer » (jamais en haut de page, jamais
   // près des témoignages ni de l'équipe). `base` = chemin sans la taille : il faut les fichiers
   // `${base}-640.webp` et `${base}-1000.webp` dans public/. Absente = section inchangée.
-  photoMetier?: { base: string; alt: string };
+  photoMetier?: { base: string; alt: string; credit?: string }; // credit = photographe Unsplash (13/12/2026)
   noteReferentiel?: string;
   // Section « blocs de compétences » (page diplôme). Intitulés recopiés du texte
   // officiel ; `piste` = situation professionnelle à repérer pour illustrer le bloc
@@ -138,7 +138,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
       "🌟 Un diplôme, des dizaines de terrains d'action possibles : le DEES ouvre autant de portes qu'il y a de publics à accompagner.",
     nouveauReferentiel: true,
     // 23/11/2026 : photo d'illustration générée par IA (Canva), demande d'Arthur.
-    photoMetier: { base: "/photos/educateur-specialise-mecs", alt: "Un éducateur spécialisé avec deux adolescents, en MECS" },
+    photoMetier: { base: "/photos/vae-dees-photo", alt: "Une professionnelle en échange avec des jeunes", credit: "Alexis Brown" },
     referentiel: {
       titre: "Votre expérience couvre‑t‑elle les quatre blocs du DEES ?",
       intro:
@@ -243,7 +243,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
       {
         question: "La VAE DEES est-elle plus rapide qu'une formation classique ?",
         reponse:
-          "Oui : comptez en moyenne 6 à 12 mois pour un parcours VAE, contre 3 ans pour la formation initiale, puisque vous ne suivez pas les enseignements déjà couverts par votre expérience — vous rédigez et présentez un dossier devant un jury.",
+          "Oui : comptez en moyenne 6 à 8 mois pour un parcours VAE, contre 3 ans pour la formation initiale, puisque vous ne suivez pas les enseignements déjà couverts par votre expérience — vous rédigez et présentez un dossier devant un jury.",
       },
       {
         question: "Le référentiel du DEES change-t-il en 2026 ?",
@@ -319,7 +319,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
     debouchesConclusion:
       "🌟 À domicile, en EHPAD, en crèche ou à l'école : le DEAES vous ouvre des terrains d'action très différents, à choisir selon ce qui vous fait vibrer.",
     // 23/11/2026 : photo d'illustration (IA) partagée avec la page DEAS — même terrain (EHPAD).
-    photoMetier: { base: "/photos/aide-soignante-ehpad", alt: "Une accompagnante auprès d'une résidente, en EHPAD" },
+    photoMetier: { base: "/photos/vae-deaes-photo", alt: "Une accompagnante propose une activité à deux personnes âgées", credit: "Age Cymru" },
     faq: [
       {
         question: "Quel est le niveau du DEAES ?",
@@ -459,7 +459,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
       },
     },
     // 23/11/2026 : photo d'illustration (IA) partagée avec la page DEAP — même terrain (crèche).
-    photoMetier: { base: "/photos/auxiliaire-puericulture-creche", alt: "Une professionnelle de la petite enfance avec un jeune enfant, en crèche" },
+    photoMetier: { base: "/photos/vae-deeje-photo", alt: "Une éducatrice accompagne des enfants pendant une activité de dessin", credit: "Rewired Digital" },
     faq: [
       {
         question: "Quel est le niveau du DEEJE ?",
@@ -552,7 +552,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
     // méthode, pas des citations.
     // 23/11/2026 : photo d'illustration (IA) partagée avec la page DEES — même terrain (MECS, IME) ;
     // à remplacer par une photo propre au DEME quand le quota Canva le permettra.
-    photoMetier: { base: "/photos/educateur-specialise-mecs", alt: "Un moniteur-éducateur avec deux adolescents, en MECS" },
+    photoMetier: { base: "/photos/vae-deme-photo", alt: "Une professionnelle à l'écoute d'adolescentes", credit: "Timur Shakerzianov" },
     referentiel: {
       titre: "Votre expérience couvre‑t‑elle les trois blocs du DEME ?",
       intro:
@@ -733,7 +733,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
       "🌟 Un diplôme d'État reconnu à l'hôpital comme en crèche : peu de métiers de la petite enfance offrent autant de terrains possibles avec un seul diplôme.",
     // 23/11/2026 : photo d'illustration générée par IA (Canva), demande d'Arthur ; légende
     // « Photo d'illustration » affichée par le gabarit.
-    photoMetier: { base: "/photos/auxiliaire-puericulture-creche", alt: "Une auxiliaire de puériculture avec un jeune enfant, en crèche" },
+    photoMetier: { base: "/photos/vae-deap-photo", alt: "Pesée d'un nouveau-né par un professionnel de santé", credit: "Christian Bowen" },
     noteReferentiel:
       "Le DEAP est délivré par le ministère chargé de la Santé. Les modalités du parcours VAE (recevabilité, épreuves complémentaires éventuelles) sont fixées par le certificateur et peuvent évoluer : nous vérifions avec vous les conditions exactes qui s'appliquent à votre dossier avant tout engagement.",
     // Référentiel du DEAP : arrêté du 10 juin 2021 (JO du 12 juin 2021, NOR SSAH2110961A),
@@ -950,7 +950,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
     ],
     debouchesConclusion:
       "🌟 Avec le diplôme, vous exercez sous votre vrai titre : à l'hôpital, en EHPAD ou à domicile, le DEAS est le même partout.",
-    photoMetier: { base: "/photos/aide-soignante-ehpad", alt: "Une aide-soignante auprès d'une résidente, en EHPAD" },
+    photoMetier: { base: "/photos/vae-deas-photo", alt: "Une soignante souriante auprès d'une patiente âgée", credit: "Age Cymru" },
     noteReferentiel:
       "Le DEAS est délivré par le ministère chargé de la Santé. Les modalités du parcours VAE (recevabilité, attestation de formation aux gestes et soins d'urgence, compléments éventuels) sont fixées par le certificateur et peuvent évoluer : nous vérifions avec vous les conditions exactes qui s'appliquent à votre dossier avant tout engagement.",
     // Intitulés des cinq blocs recopiés de la fiche RNCP40692 (France compétences), relus le
@@ -1105,6 +1105,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
     metaDescription:
       "Obtenez le diplôme d'État d'assistant de service social (DEASS) par la VAE grâce à votre expérience d'accompagnement social. Diagnostic gratuit en 4 questions.",
     heroSuffixe: "au DEASS",
+    photoMetier: { base: "/photos/vae-deass-photo", alt: "Un entretien individuel entre une professionnelle et une personne accompagnée", credit: "Vitaly Gariev" },
     heroIntro:
       "Intervenant social en CCAS, hôpital, association ou mission locale, avec ou sans diplôme du travail social : en 4 questions, vous savez si votre parcours est recevable, et ce qu'il faut pour aller jusqu'au jury.",
     heroParagraphe:
@@ -1248,6 +1249,7 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
     metaDescription:
       "Obtenez le CAFERUIS par la VAE grâce à votre expérience d'encadrement dans le social ou le médico-social. Diagnostic gratuit en 4 questions.",
     heroSuffixe: "au CAFERUIS",
+    photoMetier: { base: "/photos/vae-caferuis-photo", alt: "Une réunion d'équipe autour d'une table", credit: "CoWomen" },
     heroIntro:
       "Chef de service, coordinateur ou responsable d'unité faisant fonction en établissement social ou médico-social : en 4 questions, vous savez si votre parcours est recevable, et ce qu'il faut pour aller jusqu'au jury.",
     heroParagraphe:
@@ -1344,8 +1346,9 @@ export const DIPLOMES_DATA: Record<DiplomeSlug, DiplomeData> = {
     niveau: "Niveau 6 (grade licence)",
     metaTitle: "VAE éducateur technique spécialisé (DEETS) | VAESocial",
     metaDescription:
-      "Obtenez le DEETS (éducateur technique spécialisé) par la VAE grâce à votre expérience en atelier, ESAT, IME ou chantier d'insertion. Diagnostic gratuit en 4 questions.",
+      "Obtenez le DEETS (éducateur technique spécialisé) par la VAE grâce à votre expérience en atelier, ESAT, IME ou chantier d'insertion. Diagnostic gratuit.",
     heroSuffixe: "au DEETS",
+    photoMetier: { base: "/photos/vae-deets-photo", alt: "Un travail du bois en atelier", credit: "Craft Kitties" },
     heroIntro:
       "Moniteur d'atelier ou encadrant technique en ESAT, entreprise adaptée, IME ou chantier d'insertion : en 4 questions, vous savez si votre parcours est recevable, et ce qu'il faut pour aller jusqu'au jury.",
     heroParagraphe:
@@ -1536,7 +1539,7 @@ export const PAGE_AESH: DiplomeData = {
   debouchesConclusion:
     "La fiche officielle du DEAES cite quatre emplois : accompagnant éducatif et social, aide médico-psychologique, auxiliaire de vie sociale et AESH.",
   noteReferentiel: undefined,
-  photoMetier: { base: "/photos/aesh-classe", alt: "Une AESH aux côtés d'une élève, en classe" },
+  photoMetier: { base: "/photos/vae-aesh-photo", alt: "Une accompagnante aux côtés d'un élève, en classe", credit: "Ahmadreza Rezaie" },
   referentiel: {
     titre: "Votre expérience d'AESH couvre‑t‑elle les cinq blocs du DEAES ?",
     intro:

@@ -10,3 +10,13 @@ export const siteConfig = {
   gaId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   googleAdsConversionId: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID,
 } as const;
+
+// Image de partage (WhatsApp, Facebook, LinkedIn…), 1200 × 630, ajoutée le
+// 13/12/2026. Une page qui définit son propre `openGraph` ou `twitter` doit la
+// remettre elle-même : Next.js remplace l'objet entier au lieu de le fusionner.
+export const OG_IMAGE = {
+  url: "/og-vaesocial.png",
+  width: 1200,
+  height: 630,
+  alt: "VAESocial : accompagnement à la VAE dans le social, le médico-social et la santé",
+};

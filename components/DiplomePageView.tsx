@@ -49,13 +49,13 @@ function EnBref({ d, className = "" }: { d: DiplomeData; className?: string }) {
   return (
     <dl
       aria-label="En bref"
-      className={`grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 rounded-r-xl border-l-4 border-brand-600 bg-brand-50 px-5 py-4 text-sm sm:text-[0.95rem] ${className}`}
+      className={`grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 rounded-r-2xl border-l-4 border-menthe-400 bg-white/[0.06] px-5 py-4 ring-1 ring-white/10 text-sm sm:text-[0.95rem] ${className}`}
     >
-      <div className="col-span-2 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-brand-600">En bref</div>
+      <div className="col-span-2 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-menthe-400">En bref</div>
       {enBref(d).map((r) => (
         <div key={r.titre} className="contents">
-          <dt className="font-semibold text-brand-900">{r.titre}</dt>
-          <dd className="text-slate-700">{r.texte}</dd>
+          <dt className="font-semibold text-white">{r.titre}</dt>
+          <dd className="text-brand-100">{r.texte}</dd>
         </div>
       ))}
     </dl>
@@ -127,15 +127,16 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
       {/* 23/11/2026 (demande d'Arthur, 22 h 59) : haut de page « fiche administrative » comme la
           maquette 6 — fond blanc, pas de halo ni de trame de points, fil d'Ariane visible, titre
           court. Tout le contenu (En bref, pastilles, chiffres, formulaire) est conservé. */}
-      <section className="relative overflow-x-clip border-b border-brand-900/10 bg-white pb-10 pt-5 sm:pb-16 sm:pt-8">
+      {/* 13/12/2026 — Thème 3 « Énergie » : même haut de page prune que l'accueil (homogénéité du site). */}
+      <section className="relative overflow-x-clip bg-brand-900 bg-[radial-gradient(circle_at_88%_10%,rgba(255,79,163,0.24),transparent_34%),radial-gradient(circle_at_5%_96%,rgba(110,240,224,0.13),transparent_36%)] pb-10 pt-5 text-white sm:pb-16 sm:pt-8">
         <Container className="relative px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Fil d'Ariane" className="mb-5 text-xs text-slate-500 sm:mb-7 sm:text-[0.8rem]">
+          <nav aria-label="Fil d'Ariane" className="mb-5 text-xs text-brand-200 sm:mb-7 sm:text-[0.8rem]">
             <ol className="flex flex-wrap items-center gap-x-2">
-              <li><Link href="/" className="hover:text-brand-700 hover:underline">Accueil</Link></li>
+              <li><Link href="/" className="hover:text-white hover:underline">Accueil</Link></li>
               <li aria-hidden>›</li>
-              <li><Link href="/#diplomes" className="hover:text-brand-700 hover:underline">Diplômes</Link></li>
+              <li><Link href="/#diplomes" className="hover:text-white hover:underline">Diplômes</Link></li>
               <li aria-hidden>›</li>
-              <li className="font-medium text-brand-800">VAE {d.h1?.metier ?? DIPLOMES.find((x) => x.slug === d.slug)?.nom ?? d.sigle}</li>
+              <li className="font-medium text-white">VAE {d.h1?.metier ?? DIPLOMES.find((x) => x.slug === d.slug)?.nom ?? d.sigle}</li>
             </ol>
           </nav>
           <div className="grid gap-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-start lg:gap-x-14 lg:gap-y-12">
@@ -160,13 +161,13 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
               {/* 23/11/2026 (maquette 6) : étiquette « Diplôme d'État · niveau », comme l'en-tête
                   d'une fiche officielle. Le niveau vient de la page (lib/diplomes-data.ts). */}
               <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded bg-brand-100 px-2.5 py-1 text-xs font-bold text-brand-700 sm:text-[0.8rem]">
+                <span className="inline-flex items-center rounded-full bg-menthe-400/15 px-3 py-1 text-xs font-bold text-menthe-400 ring-1 ring-menthe-400/30 sm:text-[0.8rem]">
                   Diplôme d&apos;État · {d.niveau}
                 </span>
                 {d.nouveauReferentiel && (
                   <a
                     href="#referentiel"
-                    className="inline-flex items-center gap-2 rounded bg-brand-700 px-2.5 py-1 text-xs font-bold text-white transition hover:bg-brand-800 sm:text-[0.8rem]"
+                    className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold text-white ring-1 ring-white/15 transition hover:bg-white/20 sm:text-[0.8rem]"
                   >
                     <Ico name="spark" className="h-4 w-4" />
                     Nouveau référentiel · septembre 2026
@@ -175,17 +176,17 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
               </div>
               {/* 23/11/2026 : titre court « VAE métier (SIGLE) », sans surlignage (maquette 6).
                   L'accroche « votre expérience peut valoir le … » reste dans le texte d'intro. */}
-              <h1 className="text-[clamp(1.9rem,7.4vw,3.1rem)] font-bold leading-[1.1] tracking-[-0.03em] text-brand-900">
+              <h1 className="text-[clamp(2rem,8vw,3.15rem)] font-semibold leading-[1.06] text-white">
                 VAE {d.h1?.metier ?? DIPLOMES.find((x) => x.slug === d.slug)?.nom ?? d.sigle} ({d.sigle})
               </h1>
               {/* 23/11/2026 (maquette 6) : la référence du texte officiel sous le titre, quand la
                   page a une section référentiel (DEES, DEME, DEAP, DEAS, DEAES…). */}
               {d.referentiel && (
-                <p className="mt-4 text-[0.8rem] leading-snug text-slate-500 sm:text-sm">
-                  <span className="font-semibold text-brand-700">Référentiel officiel :</span> {d.referentiel.sourceLabel}
+                <p className="mt-4 text-[0.8rem] leading-snug text-brand-200 sm:text-sm">
+                  <span className="font-semibold text-menthe-400">Référentiel officiel :</span> {d.referentiel.sourceLabel}
                 </p>
               )}
-              <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-slate-700 sm:mt-6 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-brand-100 sm:mt-6 sm:text-lg">
                 {sansEmoji(d.heroIntro)}
               </p>
               {/* Trois repères concrets (28/10/2026, étude concurrentielle, go d'Arthur) : les
@@ -201,7 +202,7 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
                   centrés sur téléphone, à gauche sur ordinateur. */}
               <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
                 <LogoCards variant="flat" className="justify-center" />
-                <StatsRow compact />
+                <StatsRow compact dark />
               </div>
               {/* 18/11/2026 (Arthur : version ordinateur « mal agencée, des infos qui surgissent
                   de partout ») : la colonne de gauche ne porte plus que l'accroche. Les cartes
@@ -214,12 +215,12 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
 
             <div id="prediagnostic-form" className="scroll-mt-24">
               <div className="relative">
-                <div className="form-lisible rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-brand-900/15 sm:p-2">
+                <div className="form-lisible rounded-3xl bg-white p-1.5 text-slate-800 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.6)] sm:p-2">
                   <PrediagnosticForm key={d.sigle} presetDiplome={d.sigle} />
                 </div>
               </div>
-              <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-slate-600 sm:mt-4">
-                <BrandIcon name="lock" className="h-3.5 w-3.5 shrink-0 text-brand-600" />
+              <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-brand-200 sm:mt-4">
+                <BrandIcon name="lock" className="h-3.5 w-3.5 shrink-0 text-menthe-400" />
                 Vos informations restent confidentielles, jamais revendues à des tiers.
               </p>
               {/* Téléphone seulement : les repères du haut de page (voir colonne de gauche). */}
@@ -232,7 +233,7 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-200" />
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-200" />
                   <span className="h-2.5 w-2.5 rounded-full bg-brand-200" />
-                  <span className="ml-3 text-xs font-semibold text-brand-700">Ensuite : votre visio · 40 minutes</span>
+                  <span className="ml-3 text-xs font-semibold text-brand-700">Ensuite : votre visio · 40 min à 1 h</span>
                 </div>
                 <div className="p-5 sm:p-6">
                   <ul className="space-y-3">
@@ -324,7 +325,7 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
                   <h2 id="hero-visio-titre" className="text-lg font-bold tracking-[-0.01em] text-brand-900">
                     Ensuite : votre visio
                   </h2>
-                  <p className="text-sm font-medium text-slate-500">40 minutes · gratuite</p>
+                  <p className="text-sm font-medium text-slate-500">40 min à 1 h · gratuite</p>
                 </div>
                 <ul className="mt-5 space-y-3.5">
                   {AU_PROGRAMME.map((t) => (
@@ -461,7 +462,9 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
                     className="relative aspect-[4/3] w-full rounded-xl object-cover object-[50%_20%] ring-1 ring-brand-900/10 lg:aspect-square"
                   />
                 </div>
-                <figcaption className="mt-5 text-center text-xs text-slate-500 lg:text-left">Image d&apos;illustration</figcaption>
+                <figcaption className="mt-5 text-center text-xs text-slate-500 lg:text-left">
+                  {d.photoMetier.credit ? `Photo d'illustration : ${d.photoMetier.credit} / Unsplash` : "Image d'illustration"}
+                </figcaption>
               </figure>
             )}
           <div className={`grid grid-cols-2 gap-3 sm:gap-5 ${d.photoMetier ? "lg:auto-rows-fr" : "lg:grid-cols-4"}`}>
@@ -536,7 +539,7 @@ export default function DiplomePageView({ d }: { d: DiplomeData }) {
       {/* Bouton collant (téléphone seulement) : il disparaît dès que le formulaire, l'appel final ou le pied de page sont à l'écran. */}
       <StickyCta
         href="#prediagnostic-form"
-        label="Mon prédiagnostic gratuit"
+        label="Tester mon éligibilité"
         hideWhenVisible={["#prediagnostic-form", "#cta-final", "footer"]}
       />
     </div>
