@@ -1,14 +1,12 @@
 import ChiffreIllustration from "@/components/sections/ChiffreIllustration";
-import BrandIcon from "@/components/BrandIcon";
 import Eyebrow from "@/components/Eyebrow";
-import { TINTS } from "@/components/Kit";
 import { ENGAGEMENTS } from "@/lib/site-data";
 
 // Bloc « Votre accompagnement » (affiché sous la méthode). Faits donnés par Yoni le 12/10/2026 :
 // équipe recrutée dans le social, 8 à 15 personnes aidées chaque jour. Les quatre cartes sont les
 // ENGAGEMENTS existants (lib/site-data.ts). Ne rien ajouter ici sans l'accord de Yoni.
 // Remplace l'ancienne section EngagementsSection (components/sections/EngagementsSection.tsx, plus utilisée).
-const ICONS = ["users", "handshake", "screen", "shield"] as const;
+const DESSINS = ["individuel", "transparence", "rythme", "suivi"] as const;
 
 export default function AccompagnementPanel() {
   return (
@@ -35,16 +33,14 @@ export default function AccompagnementPanel() {
         </div>
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           {ENGAGEMENTS.map((e, i) => {
-            const t = TINTS[i % TINTS.length];
             return (
               <li
                 key={e.titre}
-                className="relative flex items-start gap-3.5 overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-brand-900/10 sm:block sm:p-5"
+                className="relative overflow-hidden rounded-2xl bg-white p-4 shadow-sm ring-1 ring-brand-900/10 sm:p-5"
               >
-                <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-xl ${t.tile}`}>
-                  <BrandIcon name={ICONS[i % ICONS.length]} className="h-5 w-5" />
-                </span>
-                <div className="min-w-0 sm:mt-4">
+                {/* 13/12/2026 : un dessin qui raconte l'engagement, à la place de la petite icône. */}
+                <ChiffreIllustration dessin={DESSINS[i % DESSINS.length]} />
+                <div className="mt-3.5 min-w-0 sm:mt-4">
                   <h4 className="text-base font-bold leading-snug text-brand-900">{e.titre}</h4>
                   <p className="mt-1 text-sm leading-relaxed text-slate-700 sm:mt-1.5">{e.texte}</p>
                 </div>
